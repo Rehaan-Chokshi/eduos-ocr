@@ -1,0 +1,13 @@
+.venv/
+.venv_backup/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.pyc
+
+input/
+output/
+failed_samples/
+demo_input/
+
+tessdata/*.traineddata.vscode/

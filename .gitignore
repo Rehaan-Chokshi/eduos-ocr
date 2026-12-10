@@ -10,7 +10,6 @@ output/
 failed_samples/
 demo_input/
 
-tessdata/*.traineddata.vscode/
 
 .vscode/
 tessdata/

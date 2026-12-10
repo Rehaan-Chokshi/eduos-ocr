@@ -34,43 +34,48 @@ samples = {
     )
 }
 
-for language, (code, lines) in samples.items():
+def main():
+    for language, (code, lines) in samples.items():
 
-    folder = ROOT / language
-    folder.mkdir(parents=True, exist_ok=True)
+        folder = ROOT / language
+        folder.mkdir(parents=True, exist_ok=True)
 
-    content = "\n".join(
-        f"<p>{escape(line)}</p>"
-        for line in lines
-    )
+        content = "\n".join(
+            f"<p>{escape(line)}</p>"
+            for line in lines
+        )
 
-    html = f"""
-    <!DOCTYPE html>
-    <html lang="{code}">
-    <head>
-        <meta charset="UTF-8">
-        <title>{language} OCR Test</title>
-        <style>
-            body {{
-                font-family: sans-serif;
-                font-size: 24px;
-                margin: 60px;
-                line-height: 1.6;
-            }}
-            p {{
-                margin: 12px 0;
-            }}
-        </style>
-    </head>
-    <body>
-        {content}
-    </body>
-    </html>
-    """
+        html = f"""
+        <!DOCTYPE html>
+        <html lang="{code}">
+        <head>
+            <meta charset="UTF-8">
+            <title>{language} OCR Test</title>
+            <style>
+                body {{
+                    font-family: sans-serif;
+                    font-size: 24px;
+                    margin: 60px;
+                    line-height: 1.6;
+                }}
+                p {{
+                    margin: 12px 0;
+                }}
+            </style>
+        </head>
+        <body>
+            {content}
+        </body>
+        </html>
+        """
 
-    path = folder / "sample.html"
-    path.write_text(html, encoding="utf-8")
+        path = folder / "sample.html"
+        path.write_text(html, encoding="utf-8")
 
-    print("Created:", path)
+        print("Created:", path)
 
-print("Demo source files created.")
+    print("Demo source files created.")
+
+
+if __name__ == "__main__":
+    main()

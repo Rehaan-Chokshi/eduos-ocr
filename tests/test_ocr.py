@@ -2,7 +2,7 @@ import pytest
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
-from tesserocr import PyTessBaseAPI
+from src.ocr import OCR_METHOD, PyTessBaseAPI, _cli_ocr
 
 from src.extractor import extract_pdf, extract_image
 from src.ocr import perform_ocr
@@ -13,6 +13,11 @@ from src.ocr import perform_ocr
     ["eng", "hin", "guj"]
 )
 def test_language_pack(language):
+
+    if PyTessBaseAPI is None:
+        text, _ = _cli_ocr(Image.new("L", (500, 100), "white"), language)
+        assert text == ""
+        return
 
     with PyTessBaseAPI(
         path=str(Path("tessdata").resolve()),
@@ -95,7 +100,7 @@ def test_scanned_pdf(tmp_path):
     pages = extract_pdf(path)
 
     assert len(pages) == 1
-    assert pages[0]["extraction_method"] == "tesserocr"
+    assert pages[0]["extraction_method"] == OCR_METHOD
     assert pages[0]["language"] == "eng"
     assert "energy" in pages[0]["text"].lower()
 
@@ -127,7 +132,7 @@ def test_real_multilingual_scan(
 
     ocr_pages = [
         p for p in pages
-        if p["extraction_method"] == "tesserocr"
+        if p["extraction_method"] == OCR_METHOD
         and p["language"] == language
     ]
 

@@ -3,8 +3,13 @@ import re
 import unicodedata
 from pathlib import Path
 
+from collections import Counter
+from contextlib import ExitStack
+
+import pypdfium2 as pdfium
+from PIL import Image, ImageOps
 from pypdf import PdfReader
-from src.ocr import ocr_pdf_page, ocr_image, MIN_CONFIDENCE
+from src.ocr import MIN_CONFIDENCE, OCR_METHOD, check_size, perform_ocr, recognize_pdf_page
 
 
 def calculate_sha256(file_path):
@@ -18,24 +23,16 @@ def calculate_sha256(file_path):
 
 
 def expected_language(file_path):
-    folders = [p.lower() for p in Path(file_path).parent.parts]
-
-    if "gujarati" in folders:
-        return "guj"
-
-    if "hindi" in folders:
-        return "hin"
-
-    if "english" in folders:
-        return "eng"
-
-    return "unknown"
+    hints = {"gujarati": "guj", "hindi": "hin", "english": "eng"}
+    return next((hints[p.lower()] for p in reversed(Path(file_path).parent.parts)
+                 if p.lower() in hints), "unknown")
 
 
 def detect_language(text):
+    text = re.sub(r"(?:https?|file):/\S+", "", text, flags=re.I)
     scores = {
-        "guj": len(re.findall(r"[\u0A80-\u0AFF]", text)),
-        "hin": len(re.findall(r"[\u0900-\u097F]", text)),
+        "guj": sum(c.isalpha() for c in re.findall(r"[\u0A80-\u0AFF]", text)),
+        "hin": sum(c.isalpha() for c in re.findall(r"[\u0900-\u097F]", text)),
         "eng": len(re.findall(r"[a-zA-Z]", text))
     }
 
@@ -82,7 +79,9 @@ def is_garbled(text):
     if letters / len(visible) < 0.20:
         return True
 
-    if greek / len(visible) > 0.01:
+    indic = any("\u0900" <= c <= "\u097f" or "\u0a80" <= c <= "\u0aff" for c in visible)
+    if indic and (greek / len(visible) > 0.01 or
+                  any("\u1b00" <= c <= "\u1cff" for c in visible)):
         return True
 
     # Detect suspicious Indic character ordering.
@@ -102,123 +101,115 @@ def is_garbled(text):
     return False
 
 
+def credible_english(text):
+    # A folder may contain bilingual question banks or a legacy Latin-coded Indic font.
+    words = re.findall(r"[a-z]+", text.casefold())
+    common = {"a", "an", "the", "is", "are", "of", "in", "and", "for", "by", "to", "do",
+              "with", "from", "on", "what", "which", "how", "write", "answer", "given"}
+    hits = [w for w in words if w in common]
+    return len(set(hits)) >= 4 and len(hits) >= 0.15 * len(words)
+
+
+def numeric_tokens(text):
+    """Compare multi-digit groups across scripts without modifying either source."""
+    return Counter("".join(str(unicodedata.decimal(ch)) for ch in token)
+                   for token in re.findall(r"\d{2,}", text))
+
+
+def page_record(path, digest, number, expected, text, method, confidence, issues):
+    if confidence is not None:
+        if confidence < MIN_CONFIDENCE:
+            issues.append("LOW_OCR_CONFIDENCE")
+        if is_garbled(text):
+            issues.append("UNREADABLE_PAGE")
+    language = detect_language(text)
+    if expected != "unknown" and language != expected:
+        issues.append("LANGUAGE_MISMATCH")
+    return {"source_filename": path.name, "sha256": digest, "page": number,
+            "language": language, "extraction_method": method, "text": text,
+            "ocr_confidence": confidence, "issues": issues}
+
+
 def extract_pdf(file_path):
-    file_path = Path(file_path)
-    file_hash = calculate_sha256(file_path)
-    expected = expected_language(file_path)
-
-    reader = PdfReader(file_path)
+    path = Path(file_path)
+    digest = calculate_sha256(path)
+    expected = expected_language(path)
     records = []
-
-    for page_number, page in enumerate(reader.pages, start=1):
-
-        issues = []
-        confidence = None
-        method = "pypdf"
-
+    with ExitStack() as stack:
+        document = None
+        stream = stack.enter_context(path.open("rb"))
         try:
-            text = page.extract_text() or ""
-
+            reader = PdfReader(stream)
+            count = len(reader.pages)
         except Exception:
+            reader = None
+            document = stack.enter_context(pdfium.PdfDocument(str(path)))
+            count = len(document)
+        if count == 0:
+            raise ValueError("Document has no pages")
+        for number in range(1, count + 1):
+            issues = []
             text = ""
-            issues.append("TEXT_EXTRACTION_FAILED")
+            if reader is not None:
+                try:
+                    page = reader.pages[number - 1]
+                    legacy_hindi = False
 
-        detected = detect_language(text)
-        needs_ocr = False
+                    def inspect_font(fragment, cm, tm, font, size):
+                        nonlocal legacy_hindi
+                        if fragment.strip() and font and "chanakya" in str(font.get("/BaseFont", "")).casefold():
+                            legacy_hindi = True
 
-        if not text.strip():
-            issues.append("BLANK_TEXT")
-            needs_ocr = True
+                    text = page.extract_text(visitor_text=inspect_font) or ""
+                    if legacy_hindi and detect_language(text) == "eng":
+                        issues.append("LEGACY_HINDI_FONT")
+                except Exception as error:
+                    issues.append(f"TEXT_EXTRACTION_FAILED: {type(error).__name__}")
+            else:
+                issues.append("PDF_TEXT_READER_FAILED")
+            # Repeated publisher URLs are weak language evidence on sparse pages.
+            detected = detect_language(text)
+            if not text.strip():
+                issues.append("BLANK_TEXT")
+            elif is_garbled(text):
+                issues.append("GARBLED_TEXT")
+            elif expected in {"hin", "guj"} and detected == "eng" and not credible_english(text):
+                issues.append("TEXT_LAYER_LANGUAGE_MISMATCH")
 
-        elif is_garbled(text):
-            issues.append("GARBLED_TEXT")
-            needs_ocr = True
-
-        elif expected != "unknown" and detected != expected:
-            issues.append("TEXT_LAYER_LANGUAGE_MISMATCH")
-            needs_ocr = True
-
-        if needs_ocr:
-
-            try:
-                text, confidence = ocr_pdf_page(
-                    file_path,
-                    page_number,
-                    expected
-                )
-
-                method = "tesserocr"
-
-                if confidence < MIN_CONFIDENCE:
-                    issues.append("LOW_OCR_CONFIDENCE")
-
-                if not text.strip() or is_garbled(text):
-                    issues.append("UNREADABLE_PAGE")
-
-            except Exception as error:
-                method = "failed"
-                issues.append(f"OCR_FAILED: {error}")
-
-        language = detect_language(text)
-
-        if expected != "unknown" and language != expected:
-            issues.append("LANGUAGE_MISMATCH")
-
-        records.append({
-            "source_filename": file_path.name,
-            "sha256": file_hash,
-            "page": page_number,
-            "language": language,
-            "extraction_method": method,
-            "text": text,
-            "ocr_confidence": confidence,
-            "issues": issues
-        })
-
-        print(
-            f"{file_path.name} | "
-            f"Page {page_number} | "
-            f"{method} | "
-            f"Language: {language} | "
-            f"Confidence: {confidence}"
-        )
-
+            method, confidence = "pypdf", None
+            if issues:
+                hint = ("hin" if "LEGACY_HINDI_FONT" in issues else
+                        detected if detected in {"hin", "guj"} else expected)
+                try:
+                    if document is None:
+                        document = stack.enter_context(pdfium.PdfDocument(str(path)))
+                    layer_numbers = numeric_tokens(text)
+                    text, confidence = recognize_pdf_page(document, number, hint)
+                    if layer_numbers - numeric_tokens(text):
+                        issues.append("OCR_NUMERIC_DISAGREEMENT")
+                    method = OCR_METHOD
+                except Exception as error:
+                    method, text = "failed", ""
+                    issues.append(f"OCR_FAILED: {error}")
+            records.append(page_record(path, digest, number, expected, text, method, confidence, issues))
     return records
 
 
 def extract_image(file_path):
-    file_path = Path(file_path)
-    expected = expected_language(file_path)
-    issues = []
-    confidence = None
-
-    try:
-        text, confidence = ocr_image(file_path, expected)
-        method = "tesserocr"
-
-        if confidence < MIN_CONFIDENCE:
-            issues.append("LOW_OCR_CONFIDENCE")
-
-        if is_garbled(text):
-            issues.append("UNREADABLE_PAGE")
-
-    except Exception as error:
-        text = ""
-        method = "failed"
-        issues.append(f"OCR_FAILED: {error}")
-
-    language = detect_language(text)
-
-    if expected != "unknown" and language != expected:
-        issues.append("LANGUAGE_MISMATCH")
-
-    return [{
-        "source_filename": file_path.name,
-        "sha256": calculate_sha256(file_path),
-        "page": 1,
-        "language": language,
-        "extraction_method": method,
-        "text": text,
-        "ocr_confidence": confidence,
-        "issues": issues
-    }]
+    path = Path(file_path)
+    digest = calculate_sha256(path)
+    expected = expected_language(path)
+    records = []
+    with Image.open(path) as image:
+        for index in range(getattr(image, "n_frames", 1)):
+            issues = []
+            try:
+                image.seek(index)
+                check_size(*image.size)
+                text, confidence = perform_ocr(ImageOps.exif_transpose(image), expected)
+                method = OCR_METHOD
+            except Exception as error:
+                text, method, confidence = "", "failed", None
+                issues.append(f"OCR_FAILED: {error}")
+            records.append(page_record(path, digest, index + 1, expected, text, method, confidence, issues))
+    return records

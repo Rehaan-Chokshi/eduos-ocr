@@ -23,10 +23,8 @@ def read_csv(path):
 
 
 def sha256(path):
-
-    return hashlib.sha256(
-        path.read_bytes()
-    ).hexdigest()
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def main():
@@ -45,6 +43,7 @@ def main():
         default="output/run_2"
     )
 
+    parser.add_argument("--report", default="output/reproducibility_report.json")
     args = parser.parse_args()
 
     run1 = Path(args.run1)
@@ -99,6 +98,9 @@ def main():
                 run2 / "input_manifest.json"
             ),
 
+        "same_summary_except_runtime": (
+            {k:v for k,v in summary1.items() if k != "runtime_seconds"} ==
+            {k:v for k,v in summary2.items() if k != "runtime_seconds"}),
         "same_page_count":
             len(pages1) == len(pages2),
 
@@ -141,7 +143,9 @@ def main():
         "pages.json",
         "draft_questions.csv",
         "issues.csv",
-        "input_manifest.json"
+        "input_manifest.json",
+        "quality_report.json",
+        "review_sheet.csv",
     ]
 
     file_comparison = {}
@@ -218,9 +222,7 @@ def main():
 
     print("\nFINAL RESULT:", report["status"])
 
-    report_path = Path(
-        "output/reproducibility_report.json"
-    )
+    report_path = Path(args.report)
 
     report_path.parent.mkdir(
         parents=True,

@@ -1,134 +1,45 @@
-import json
+"""Extract PDF pages and image frames in a stable input-relative order."""
 import csv
+import json
 from pathlib import Path
-from collections import Counter
 
 from src.extractor import extract_pdf, extract_image
 
-INPUT_DIR = Path("input")
-OUTPUT_DIR = Path("output")
+SUPPORTED_FORMATS = {".pdf", ".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}
+ISSUE_FIELDS = ["source_filename", "source_path", "page", "language", "issue"]
 
-SUPPORTED_FORMATS = {
-    ".pdf", ".png", ".jpg", ".jpeg",
-    ".bmp", ".tif", ".tiff", ".webp"
-}
+
+def source_files(root):
+    for path in sorted(root.rglob("*")):
+        if path.is_file() and path.suffix.lower() in SUPPORTED_FORMATS:
+            if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+                raise ValueError(f"Linked input is unsupported: {path.relative_to(root)}")
+            yield path
 
 
 def main(input_dir="input", output_dir="output"):
-
-    global INPUT_DIR, OUTPUT_DIR
-
-    INPUT_DIR = Path(input_dir)
-    OUTPUT_DIR = Path(output_dir)
-
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-    all_pages = []
-    failures = []
-
-    files = sorted(
-        p for p in INPUT_DIR.rglob("*")
-        if p.is_file()
-        and p.suffix.lower() in SUPPORTED_FORMATS
-    )
-
-    print(f"Found {len(files)} input files")
-
-    for file_path in files:
-
-        print(f"\nProcessing: {file_path.name}")
-
+    root, output = Path(input_dir), Path(output_dir)
+    output.mkdir(parents=True, exist_ok=True)
+    all_pages, issues = [], []
+    for path in source_files(root):
+        relative = path.relative_to(root).as_posix()
         try:
-            if file_path.suffix.lower() == ".pdf":
-                pages = extract_pdf(file_path)
-            else:
-                pages = extract_image(file_path)
-
-            all_pages.extend(pages)
-
+            pages = extract_pdf(path) if path.suffix.lower() == ".pdf" else extract_image(path)
         except Exception as error:
-            print(f"FAILED: {file_path.name} | {error}")
-
-            failures.append({
-                "source_filename": file_path.name,
-                "page": "",
-                "language": "unknown",
-                "issue": f"FILE_FAILED: {error}"
-            })
-
-    with open(
-        OUTPUT_DIR / "pages.json",
-        "w",
-        encoding="utf-8"
-    ) as file:
-
-        json.dump(
-            all_pages,
-            file,
-            ensure_ascii=False,
-            indent=4
-        )
-
-    with open(
-        OUTPUT_DIR / "issues.csv",
-        "w",
-        encoding="utf-8-sig",
-        newline=""
-    ) as file:
-
-        writer = csv.DictWriter(
-            file,
-            fieldnames=[
-                "source_filename",
-                "page",
-                "language",
-                "issue"
-            ]
-        )
-
+            issues.append(dict(source_filename=path.name, source_path=relative, page="",
+                               language="unknown", issue=f"FILE_FAILED: {error}"))
+            continue
+        for page in pages:
+            page["source_path"] = relative
+            for flag in page["issues"]:
+                issues.append({k: page[k] for k in ISSUE_FIELDS[:-1]} | {"issue": flag})
+        all_pages.extend(pages)
+    with (output / "pages.json").open("w", encoding="utf-8") as stream:
+        json.dump(all_pages, stream, ensure_ascii=False, indent=2)
+    with (output / "issues.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=ISSUE_FIELDS)
         writer.writeheader()
-
-        for page in all_pages:
-            for issue in page["issues"]:
-                writer.writerow({
-                    "source_filename": page["source_filename"],
-                    "page": page["page"],
-                    "language": page["language"],
-                    "issue": issue
-                })
-
-        writer.writerows(failures)
-
-    languages = Counter(
-        p["language"] for p in all_pages
-    )
-
-    methods = Counter(
-        p["extraction_method"] for p in all_pages
-    )
-
-    print("\n" + "=" * 50)
-    print("EXTRACTION AND OCR COMPLETE")
-    print("=" * 50)
-
-    print(f"Input files: {len(files)}")
-    print(f"Total pages: {len(all_pages)}")
-
-    print("\nLanguage distribution:")
-
-    for lang in ["eng", "hin", "guj", "unknown"]:
-        print(f"{lang}: {languages[lang]}")
-
-    print("\nExtraction methods:")
-
-    for method, count in methods.items():
-        print(f"{method}: {count}")
-
-    print(f"\nFailed files: {len(failures)}")
-
-    print("\nOutput files:")
-    print("output/pages.json")
-    print("output/issues.csv")
+        writer.writerows(issues)
 
 
 if __name__ == "__main__":

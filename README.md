@@ -1,239 +1,73 @@
-# EduOS — Multilingual OCR and Question Generation
+# EduOS multilingual OCR and question generation
 
-## 1. Project Overview
+EduOS reads educational PDFs and scanned images and produces **review drafts** from definitions and explicitly paired questions and answers. English, Hindi and Gujarati are supported. The intended scope is Standards 9–12. The supplied corpus does not validate every grade, board or subject.
 
-An offline Python-based pipeline designed to extract educational content from selectable PDFs and scanned documents and generate source-grounded draft questions for Standards 9–12.
+## Run locally on Python 3.12
 
-### Supported Languages
-
-- English
-- Hindi
-- Gujarati
-
-## 2. Features
-
-- Automatic PDF text extraction.
-- OCR fallback for scanned and malformed pages.
-- Automatic language detection.
-- Rule-based definition question generation.
-- Explicit question-answer extraction.
-- Source filename, SHA-256 hash and physical page tracking.
-- Deterministic question IDs.
-- Duplicate filtering.
-- Automatic issue reporting.
-- Human reviewer workflow.
-- Reproducibility verification.
-- Offline processing without external AI APIs.
-
-## 3. Technology Stack
-
-| Component | Technology |
-|---|---|
-| Programming language | Python 3.12 |
-| PDF extraction | pypdf |
-| PDF rendering | pypdfium2 |
-| Image preprocessing | Pillow |
-| OCR | Tesseract and tesserocr |
-| Font parsing | fonttools |
-| Automated testing | pytest |
-| Output formats | JSON and CSV |
-
-Dependency versions are pinned in requirements.txt.
-
-## 4. Project Structure
-
-```text
-eduos-ocr-rehaan/
-├── src/
-│   ├── extractor.py
-│   ├── ocr.py
-│   ├── preprocessor.py
-│   ├── question_generator.py
-│   └── exporter.py
-├── tests/
-│   ├── test_extraction.py
-│   ├── test_ocr.py
-│   ├── test_questions.py
-│   └── test_duplicates.py
-├── input/
-├── output/
-├── tessdata/
-├── main.py
-├── generate.py
-├── run.py
-├── compare_runs.py
-├── evaluate.py
-├── create_demo.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
-## 5. Installation
-
-Install Python 3.12 and Tesseract.
-
-For macOS:
-
-```bash
-brew install python@3.12 tesseract pkg-config
-```
-
-Create and activate a virtual environment:
+Use a fresh virtual environment. The archive includes the three trained language packs under `tessdata/`. Keep that folder alongside `src/`. The pipeline itself makes no network requests.
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install dependencies:
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Choose **one** dependency profile in a fresh environment.
+
+| Profile | Installation | OCR engine |
+|---|---|---|
+| Linux CLI audit profile | `python -m pip install -r requirements-cli.txt` | Local `tesseract` executable on PATH. Tested with 5.5.0. |
+| Original native-binding profile | `python -m pip install -r requirements.txt` | `tesserocr` linked to Tesseract. The uploaded Mac environment reported 5.5.4. Native wheels or platform build prerequisites are required. |
+
+For an offline installation, use a matching local wheelhouse, for example `python -m pip install --no-index --find-links /path/to/wheels -r requirements-cli.txt`. The archive contains models and input documents. Installers for Python, Tesseract and platform wheels must be supplied separately. On macOS, Homebrew packages for Python 3.12, Tesseract and pkg-config are one setup option. A fresh macOS installation and Windows execution were outside the audit.
 
 ```bash
-python -m pip install -r requirements.txt
-```
-
-Download the required OCR language packs:
-
-```bash
-mkdir -p tessdata
-
-for lang in eng hin guj; do
-    curl -fL "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/${lang}.traineddata" \
-    -o "tessdata/${lang}.traineddata"
-done
-```
-
-For exact reproducibility, verify that the language-pack hashes match those recorded in run_settings.json.
-
-## 6. Input Folder Structure
-
-```text
-input/
-├── english/
-├── hindi/
-└── gujarati/
-```
-
-Place educational PDFs and supported scanned images inside the appropriate folders.
-
-## 7. Execution
-
-Run the entire pipeline:
-
-```bash
-python run.py --input input --output output/run_1
-```
-
-## 8. OCR Configuration
-
-- Rendering resolution: 300 DPI.
-- OCR page segmentation: AUTO.
-- Low-confidence threshold: 70.
-- Local language packs: English, Hindi and Gujarati.
-- Grayscale and autocontrast preprocessing.
-- OCR fallback for malformed or missing text layers.
-
-## 9. Output Files
-
-| File | Description |
-|---|---|
-| pages.json | Extracted page text and provenance |
-| draft_questions.csv | Generated draft questions and answers |
-| issues.csv | Processing failures and unresolved issues |
-| input_manifest.json | Input filenames and SHA-256 hashes |
-| run_settings.json | Processing settings and dependency versions |
-| run_summary.json | Processing statistics |
-| quality_report.json | Automated provenance evaluation |
-| review_sheet.csv | Human reviewer worksheet |
-| reproducibility_report.json | Comparison between independent runs |
-
-## 10. Question Generation
-
-The pipeline generates questions using deterministic rules for definitions and explicitly provided question-answer pairs.
-
-Answers are extracted from source text rather than generated by a language model.
-
-Generated questions are drafts and require human verification before educational reuse.
-
-## 11. Automated Testing
-
-```bash
-python -m pytest tests/ -v
-```
-
-The development test suite achieved 42 passing tests, covering:
-
-- PDF extraction.
-- Language detection.
-- Multilingual OCR.
-- Definition extraction.
-- Explicit question-answer extraction.
-- Source provenance.
-- Duplicate filtering.
-- Stable question IDs.
-- Issue detection.
-
-Some integration tests require local sample PDFs.
-
-## 12. Reproducibility
-
-Execute the pipeline twice using identical input files and processing settings.
-
-```bash
+python -m pytest -v
 python run.py --input input --output output/run_1
 python run.py --input input --output output/run_2
-python compare_runs.py
+python compare_runs.py --run1 output/run_1 --run2 output/run_2 --report output/reproducibility_report.json
 ```
 
-The comparison checks input hashes, extracted text, question IDs, draft counts, language distributions, issue records and processing settings.
+Select a new or empty run folder separate from the input tree. The complete runner stages each run before publishing it. Exit 0 means the pipeline finished with no file or engine failures. Pages flagged as unreadable or low confidence can still appear. Exit 2 indicates a completed partial run with file/page failures. Argument, startup and integrity errors return a nonzero exit. The comparison returns 1 on differences.
 
-## 13. Development Evaluation
+```bash
+python run.py --input demo_input --output output/demo
+python evaluate.py --input input --output output/run_1
+```
 
-An earlier development evaluation produced the following results:
+Evaluation reopens the inputs and rewrites the quality report. It preserves any existing reviewer worksheet. The full runner is the supported submission workflow. Standalone `main.py` and `generate.py` are intermediate developer stages with defaults of `input/` and `output/`. Do not run those stages against a reviewed output folder. `create_demo.py` writes the three HTML sources to `demo_source/`. The three ready-to-use PDFs are in `demo_input/`.
 
-| Metric | Result |
-|---|---:|
-| Input documents | 6 |
-| Pages processed | 175 |
-| English pages | 124 |
-| Hindi pages | 23 |
-| Gujarati pages | 24 |
-| Unknown-language pages | 4 |
-| Draft questions | 4 |
-| Recorded issues | 206 |
-| Failed files | 0 |
-| Duplicate draft IDs | 0 |
-| Extracted-text answer provenance | 100% |
-| Automated tests | 42 passed |
-| Reproducibility | PASS |
+## Inputs and extraction
 
-A separate controlled multilingual demonstration generated seven questions across English, Hindi and Gujarati.
+Place source files under `input/english`, `input/hindi` or `input/gujarati`. Folder names give a language hint. Readable sections in another language can retain their own script label. Detectors use script evidence and heuristics. They cannot distinguish every language using the same script. A relative source path is recorded for every file and page.
 
-Final evaluation statistics are recorded in the final output reports.
+Supported formats are PDF, PNG, JPEG, BMP, TIFF and WebP. Multipage images retain one record per physical frame. Page numbers start at **1** at the beginning of the file, including covers. PDF page labels and printed textbook page numbers may differ.
 
-## 14. Known Limitations
+The extractor first reads the PDF text layer. Empty, suspicious or legacy-encoded pages may be rendered at 300 DPI. Grayscale, autocontrast, transparency handling and Tesseract AUTO segmentation are applied to the image. Known Hindi/Gujarati OCR uses the respective pack plus English. An unknown hint uses all three. The CLI backend runs with one OpenMP thread, a 120-second subprocess timeout and local temporary files. The native backend has different timeout and confidence behavior. Each raster has a 30-million-pixel budget.
 
-- OCR can produce spelling and character-ordering errors.
-- OCR confidence does not represent independently measured accuracy.
-- Complex layouts, diagrams and worked solutions require human review.
-- Questions without explicit source answers are flagged.
-- Definition extraction is limited by rule-based patterns.
-- Real-world Gujarati question-generation coverage remains limited.
-- Standards 11–12 coverage requires further validation.
-- Matching extracted source text does not guarantee factual correctness.
-- Human verification of questions and answers remains necessary.
+`LOW_OCR_CONFIDENCE` means a page score below 70. `OCR_NUMERIC_DISAGREEMENT` flags multi-digit groups found more often in the PDF layer than in OCR, comparing Unicode decimal values. Either layer may be wrong. This includes differences in headers, dates and footers. Neither signal measures OCR accuracy.
 
-## 15. Future Improvements
+## Outputs
 
-- Improved multilingual OCR accuracy.
-- Better document layout recognition.
-- Expanded multilingual definition patterns.
-- Table and diagram understanding.
-- Larger evaluation datasets.
-- Improved question coverage and reviewer workflows.
+| File | Contents |
+|---|---|
+| `input_manifest.json` | Input-relative path, basename, size and SHA-256 of the bytes |
+| `pages.json` | Physical page, source identity, extracted text, method, confidence and issues |
+| `draft_questions.csv` | Source-bound ID, question, exact answer, offsets, provenance and pending review status |
+| `issues.csv` | File, page and question issues with relative source paths |
+| `run_settings.json` | Python, platform, runtime packages, backend, model hashes, code hashes and OCR settings |
+| `run_summary.json` | Page, draft, failure and issue counts, missing draft languages and runtime |
+| `quality_report.json` | File/page integrity, exact answer-span checks, repeated IDs and per-language counts |
+| `review_sheet.csv` | Worksheet for comparison against the rendered physical page |
+| Comparison report | Written by `compare_runs.py` to the requested report path |
 
-## 16. Developer
+Offsets are Python Unicode code-point indices into the saved page string. The start is inclusive and the end exclusive. Extract each answer with `page["text"][start:end]`. The answer includes the original internal whitespace, Unicode and line breaks. A PDF page may contain a defective text layer. OCR transcribes pixels and can change characters or digits. The reviewer must inspect the printed page before approving reuse.
 
-Rehaan Chokshi
+Draft IDs are derived from relative path, file digest, physical page, question and answer. NFC and whitespace normalization apply only to ID comparison. Letter case is significant. Moving a source or changing its contents intentionally changes identity. The audit changed the ID format. Retain historical worksheets with their original run.
 
-EduOS OCR and Question Generation — Internship Project
+Question patterns are deliberately narrow. The parser accepts labelled Q&A and question-like numbered prompts with an explicit answer, including qualifying single-character/numeric answers. It flags missing or ambiguous answers, possible option lists, worked explanations and diagram prompts. It does not reconstruct answers from multiple pages or infer answer keys. The first answer paragraph is the supported unit. Separate paragraphs, columns, numbered answer lists, punctuation-rich definitions and mixed-language pages still need review.
+
+The machine CSV preserves source text. When importing it into spreadsheet software, select **text** columns. The worksheet prefixes formula-like display values with an apostrophe. Use the machine CSV and page offsets for literal comparisons. Reviewer decisions are stored separately from extracted content.
+
+## Verification
+
+The audited project passed all 86 automated tests on macOS. The controlled demo generated eight drafts across English, Hindi and Gujarati. The detailed audit report and changelog are included in the private submission ZIP.

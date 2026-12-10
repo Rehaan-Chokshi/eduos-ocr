@@ -1,551 +1,8 @@
-import re
 import hashlib
+import json
+import re
 
-from src.preprocessor import (
-    normalize_for_comparison,
-    valid_answer
-)
-
-
-DEFINITION_PATTERNS = {
-    "eng": [
-        r"^(?P<term>[A-Z][a-zA-Z \-]{1,60}?)\s+"
-        r"(?:is defined as|is the process of|"
-        r"is the process by which|is the ability to|"
-        r"is a type of|refers to|is the force)"
-        r"\b.+$"
-    ],
-
-    "hin": [
-        r"^(?P<term>[\u0900-\u097F ]{2,60}?)\s+"
-        r"(?:का अर्थ है|की परिभाषा है|"
-        r"वह प्रक्रिया है|वह क्षमता है).+$",
-
-        r"^.+?(?:को|उसे)\s+"
-        r"(?P<term>[\u0900-\u097F ]{2,60}?)"
-        r"\s+कहते हैं[।.]?$"
-    ],
-
-    "guj": [
-        r"^(?P<term>[\u0A80-\u0AFF ]{2,60}?)"
-        r"\s+એટલે\s+.+$",
-
-        r"^.+?ને\s+"
-        r"(?P<term>[\u0A80-\u0AFF ]{2,60}?)"
-        r"\s+કહે છે[।.]?$"
-    ]
-}
-
-
-QUESTION_TEMPLATES = {
-    "eng": "What is {term}?",
-    "hin": "{term} क्या है?",
-    "guj": "{term} એટલે શું?"
-}
-
-
-QUESTION_MARKER = (
-    r"(?:Q(?:uestion)?\.?|प्रश्न|सवाल|પ્રશ્ન)"
-)
-
-ANSWER_MARKER = (
-    r"(?:Ans(?:wer)?\.?|A\.?|उत्तर|जवाब|ઉત્તર|જવાબ)"
-)
-
-
-QA_PATTERN = re.compile(
-    rf"^[ \t]*{QUESTION_MARKER}"
-    rf"[ \t]*(?:[0-9०-९૦-૯]+)?"
-    rf"[ \t]*[:.)-]?[ \t]*"
-    rf"(?P<question>[^\n]+)\n"
-    rf"[ \t]*{ANSWER_MARKER}"
-    rf"[ \t]*[:.)-]?[ \t]*"
-    rf"(?P<answer>[^\n]+)",
-    re.MULTILINE | re.IGNORECASE
-)
-
-
-def generate_id(page, question, answer):
-
-    value = "|".join([
-        page["source_filename"],
-        page["sha256"],
-        str(page["page"]),
-        normalize_for_comparison(question),
-        normalize_for_comparison(answer)
-    ])
-
-    return "Q-" + hashlib.sha256(
-        value.encode("utf-8")
-    ).hexdigest()[:20]
-
-
-def create_draft(page, question, answer, question_type):
-
-    return {
-        "draft_id": generate_id(
-            page, question, answer
-        ),
-
-        "source_filename": page["source_filename"],
-        "sha256": page["sha256"],
-        "page": page["page"],
-        "language": page["language"],
-        "question": question.strip(),
-        "answer": answer,
-        "question_type": question_type,
-        "extraction_method": page["extraction_method"],
-        "ocr_confidence": page.get("ocr_confidence"),
-        "status": "Draft",
-        "reuse_status": "Unknown",
-        "review_status": "Pending",
-        "issues": "; ".join(page.get("issues", []))
-    }
-
-
-def extract_definitions(page):
-
-    language = page["language"]
-    text = page["text"]
-
-    drafts = []
-
-    if language not in DEFINITION_PATTERNS:
-        return drafts
-
-    sentences = re.finditer(
-        r"[^.!?।]+(?:[.!?।]|$)",
-        text
-    )
-
-    for sentence_match in sentences:
-
-        original = sentence_match.group().strip()
-
-        if not 15 <= len(original) <= 600:
-            continue
-
-        if not valid_answer(original):
-            continue
-
-        for pattern in DEFINITION_PATTERNS[language]:
-
-            match = re.match(
-                pattern,
-                re.sub(r"\s+", " ", original),
-                re.IGNORECASE
-            )
-
-            if not match:
-                continue
-
-            term = match.group("term").strip()
-
-            question = QUESTION_TEMPLATES[
-                language
-            ].format(term=term)
-
-            drafts.append(
-                create_draft(
-                    page,
-                    question,
-                    original,
-                    "definition"
-                )
-            )
-
-            break
-
-    return drafts
-
-
-def extract_qa_pairs(page):
-
-    drafts = []
-
-    for match in QA_PATTERN.finditer(page["text"]):
-
-        question = match.group("question").strip()
-        answer = match.group("answer").strip()
-
-        if not valid_answer(answer):
-            continue
-
-        drafts.append(
-            create_draft(
-                page,
-                question,
-                answer,
-                "explicit_qa"
-            )
-        )
-
-    return drafts
-
-
-def generate_questions(pages):
-
-    drafts = []
-    seen = set()
-
-    for page in pages:
-
-        if page["language"] not in ["eng", "hin", "guj"]:
-            continue
-
-        if page["extraction_method"] == "failed":
-            continue
-
-        if "UNREADABLE_PAGE" in page.get("issues", []):
-            continue
-
-        candidates = (
-            extract_definitions(page)
-            + extract_qa_pairs(page)
-        )
-
-        for draft in candidates:
-
-            key = draft["draft_id"]
-
-            if key in seen:
-                continue
-
-            seen.add(key)
-            drafts.append(draft)
-
-    return sorted(
-        drafts,
-        key=lambda d: (
-            d["source_filename"],
-            d["page"],
-            d["draft_id"]
-        )
-    )
-# ==========================================
-# VERSION 2: ADVANCED QUESTION GENERATION
-# ==========================================
-
-
-EXTRA_DEFINITION_PATTERNS = {
-    "eng": [
-        r"^.+?\s+is called\s+"
-        r"(?P<term>[a-zA-Z][a-zA-Z \-]{1,60})[.]?$",
-
-        r"^.+?\s+is known as\s+"
-        r"(?P<term>[a-zA-Z][a-zA-Z \-]{1,60})[.]?$",
-
-        r"^(?P<term>[a-zA-Z][a-zA-Z \-]{1,60})"
-        r"\s+(?:means|can be defined as)\s+.+$"
-    ],
-
-    "hin": [
-        r"^.+?\s+को\s+"
-        r"(?P<term>[\u0900-\u097F ]{2,60})"
-        r"\s+कहा जाता है[।.]?$",
-
-        r"^(?P<term>[\u0900-\u097F ]{2,60})"
-        r"\s*[—–:]\s*.+$"
-    ],
-
-    "guj": [
-        r"^.+?ને\s+"
-        r"(?P<term>[\u0A80-\u0AFF ]{2,60})"
-        r"\s+કહેવાય છે[।.]?$",
-
-        r"^(?P<term>[\u0A80-\u0AFF ]{2,60})"
-        r"\s+એ\s+એક\s+.+છે[.]?$",
-
-        r"^(?P<term>[\u0A80-\u0AFF ]{2,60})"
-        r"\s+નો અર્થ\s+.+$"
-    ]
-}
-
-
-for language, patterns in EXTRA_DEFINITION_PATTERNS.items():
-    DEFINITION_PATTERNS[language].extend(patterns)
-
-
-STRICT_Q = (
-    r"(?:Q(?:uestion)?|प्रश्न|सवाल|પ્રશ્ન)"
-)
-
-STRICT_A = (
-    r"(?:Ans(?:wer)?|A|उत्तर|जवाब|ઉત્તર|જવાબ)"
-)
-
-QUESTION_RE = re.compile(
-    rf"^[ \t]*{STRICT_Q}"
-    rf"(?:[ \t]*[0-9०-९૦-૯]+)?"
-    rf"[ \t]*[.:)\-][ \t]*(?P<content>.+)$",
-    re.MULTILINE | re.IGNORECASE
-)
-
-ANSWER_RE = re.compile(
-    rf"^[ \t]*{STRICT_A}"
-    rf"(?:[ \t]*[0-9०-९૦-૯]+)?"
-    rf"[ \t]*[.:)\-][ \t]*(?P<content>.*)$",
-    re.MULTILINE | re.IGNORECASE
-)
-
-NUMBERED_QUESTION_RE = re.compile(
-    r"^[ \t]*(?:[0-9०-९૦-૯]{1,3})[.)]"
-    r"[ \t]*(?P<content>.+)",
-    re.MULTILINE
-)
-
-DIAGRAM_RE = re.compile(
-    r"\bdiagram\b|\bdraw\b|\bfigure\b|"
-    r"चित्र|आकृति|आरेख|"
-    r"આકૃતિ|ચિત્ર|આલેખ",
-    re.IGNORECASE
-)
-
-WORKED_RE = re.compile(
-    r"\bcalculate\b|\bsolve\b|\bprove\b|"
-    r"गणना|सिद्ध कीजिए|हल कीजिए|"
-    r"ગણતરી|સાબિત કરો|ઉકેલો",
-    re.IGNORECASE
-)
-
-
-def extract_definitions(page):
-
-    language = page["language"]
-    text = page["text"]
-    drafts = []
-
-    if language not in DEFINITION_PATTERNS:
-        return drafts
-
-    sentences = re.finditer(
-        r"[^.!?।]+(?:[.!?।]|$)",
-        text
-    )
-
-    for sentence_match in sentences:
-
-        sentence = sentence_match.group().strip()
-
-        lines = sentence.splitlines()
-
-        # Try the complete sentence and suffixes.
-        # This helps remove preceding headings.
-        candidates = [
-            "\n".join(lines[i:]).strip()
-            for i in range(min(len(lines), 5))
-        ]
-
-        matches = []
-
-        for original in candidates:
-
-            if not 15 <= len(original) <= 600:
-                continue
-
-            normalized = re.sub(
-                r"\s+", " ", original
-            )
-
-            for pattern in DEFINITION_PATTERNS[language]:
-
-                match = re.fullmatch(
-                    pattern,
-                    normalized,
-                    re.IGNORECASE
-                )
-
-                if not match:
-                    continue
-
-                term = match.group("term").strip()
-
-                if len(term.split()) > 7:
-                    continue
-
-                if re.match(
-                    r"^(this|that|it|he|she|they|"
-                    r"यह|वह|આ|તે)\s",
-                    term,
-                    re.IGNORECASE
-                ):
-                    continue
-
-                if not valid_answer(original):
-                    continue
-
-                matches.append((term, original))
-
-        if not matches:
-            continue
-
-        # Prefer the shortest valid term to reduce
-        # accidental section-heading inclusion.
-        term, answer = min(
-            matches,
-            key=lambda item: len(item[0])
-        )
-
-        question = QUESTION_TEMPLATES[
-            language
-        ].format(term=term)
-
-        draft = create_draft(
-            page,
-            question,
-            answer,
-            "definition"
-        )
-
-        if DIAGRAM_RE.search(answer):
-            draft["issues"] += "; DIAGRAM_REVIEW_REQUIRED"
-
-        if WORKED_RE.search(answer):
-            draft["issues"] += "; WORKED_EXPLANATION_REVIEW"
-
-        drafts.append(draft)
-
-    return drafts
-
-
-def extract_qa_pairs(page):
-
-    text = page["text"]
-    drafts = []
-
-    questions = list(QUESTION_RE.finditer(text))
-
-    for i, match in enumerate(questions):
-
-        end = (
-            questions[i + 1].start()
-            if i + 1 < len(questions)
-            else len(text)
-        )
-
-        block = text[match.start():end]
-
-        answer_match = ANSWER_RE.search(block)
-
-        if not answer_match:
-            continue
-
-        question_block = block[:answer_match.start()]
-
-        question_start = (
-            match.start("content") - match.start()
-        )
-
-        question = question_block[
-            question_start:
-        ].strip()
-
-        answer = block[
-            answer_match.start("content"):
-        ].strip()
-
-        # Stop at a blank paragraph or another
-        # numbered question.
-        answer = re.split(
-            r"\n[ \t]*\n|"
-            r"\n[ \t]*[0-9०-९૦-૯]+[.)][ \t]*",
-            answer,
-            maxsplit=1
-        )[0].strip()
-
-        if not valid_answer(answer):
-            continue
-
-        if len(answer) > 1500:
-            continue
-
-        draft = create_draft(
-            page,
-            question,
-            answer,
-            "explicit_qa"
-        )
-
-        if DIAGRAM_RE.search(question):
-            draft["issues"] += "; DIAGRAM_REVIEW_REQUIRED"
-
-        if WORKED_RE.search(question):
-            draft["issues"] += "; WORKED_EXPLANATION_REVIEW"
-
-        drafts.append(draft)
-
-    return drafts
-
-
-def detect_question_issues(pages):
-
-    issues = []
-
-    instruction_pattern = re.compile(
-        r"\?|"
-        r"\b(?:explain|define|describe|calculate|"
-        r"draw|diagram|illustrate|solve|prove|"
-        r"identify|list|state|write|compare)\b|"
-        r"लिखिए|बताइए|समझाइए|कीजिए|"
-        r"चित्र|आकृति|बनाइए|आरेख|"
-        r"લખો|જણાવો|સમજાવો|વર્ણવો|ઓળખાવો|"
-        r"દોરો|આકૃતિ|ચિત્ર|આલેખ",
-        re.IGNORECASE
-    )
-
-    for page in pages:
-
-        text = page["text"]
-
-        if not text.strip():
-            continue
-
-        matches = sorted(
-            list(QUESTION_RE.finditer(text))
-            + list(NUMBERED_QUESTION_RE.finditer(text)),
-            key=lambda m: m.start()
-        )
-
-        for i, match in enumerate(matches):
-
-            question = match.group("content").strip()
-
-            if not instruction_pattern.search(question):
-                continue
-
-            end = (
-                matches[i + 1].start()
-                if i + 1 < len(matches)
-                else len(text)
-            )
-
-            block = text[match.start():end]
-
-            flags = []
-
-            if not ANSWER_RE.search(block):
-                flags.append("MISSING_EXPLICIT_ANSWER")
-
-            if DIAGRAM_RE.search(question):
-                flags.append("DIAGRAM_REQUIRED")
-
-            if WORKED_RE.search(question):
-                flags.append("WORKED_EXPLANATION_REQUIRED")
-
-            for flag in flags:
-
-                issues.append({
-                    "source_filename": page["source_filename"],
-                    "page": page["page"],
-                    "language": page["language"],
-                    "issue": f"{flag}: {question}"
-                })
-
-    return issues
-# ==========================================
-# VERSION 3: HIGH-PRECISION DEFINITIONS
-# ==========================================
-
+from src.preprocessor import normalize_for_comparison
 
 DEFINITION_PATTERNS = {
     "eng": [
@@ -563,7 +20,7 @@ DEFINITION_PATTERNS = {
         r"\s+(?:का अर्थ है|की परिभाषा है|"
         r"वह प्रक्रिया है|वह क्षमता है).+$",
 
-        r"^.+?को\s+"
+        r"^.+को\s+"
         r"(?P<term>[\u0900-\u097F ]{2,60}?)"
         r"\s+(?:कहते हैं|कहा जाता है)[।.]?$",
 
@@ -578,7 +35,7 @@ DEFINITION_PATTERNS = {
         r"^(?P<term>[\u0A80-\u0AFF ]{2,60}?)"
         r"\s+એટલે\s+.+$",
 
-        r"^.+?ને\s+"
+        r"^.+ને\s+"
         r"(?P<term>[\u0A80-\u0AFF ]{2,60}?)"
         r"\s+(?:કહે છે|કહેવાય છે)[।.]?$",
 
@@ -612,7 +69,7 @@ BLOCKED_TERMS = {
 
 def is_valid_term(term, language):
 
-    term = normalize_for_comparison(term)
+    term = normalize_for_comparison(term).casefold()
     words = term.split()
 
     if not words:
@@ -640,103 +97,182 @@ def is_valid_term(term, language):
     return True
 
 
-def extract_definitions(page):
+QUESTION_TEMPLATES = {
+    "eng": "What is {term}?",
+    "hin": "{term} क्या है?",
+    "guj": "{term} એટલે શું?"
+}
 
-    language = page["language"]
-    text = page["text"]
-    drafts = []
 
-    if language not in DEFINITION_PATTERNS:
-        return drafts
+DIAGRAM_RE = re.compile(
+    r"\bdiagram\b|\bdraw\b|\bfigure\b|"
+    r"चित्र|आकृति|आरेख|"
+    r"આકૃતિ|ચિત્ર|આલેખ",
+    re.IGNORECASE
+)
 
-    sentences = re.finditer(
-        r"[^.!?।]+(?:[.!?।]|$)",
-        text
-    )
+WORKED_RE = re.compile(
+    r"\bcalculate\b|\bsolve\b|\bprove\b|"
+    r"गणना|सिद्ध कीजिए|हल कीजिए|"
+    r"ગણતરી|સાબિત કરો|ઉકેલો",
+    re.IGNORECASE
+)
 
-    for sentence_match in sentences:
 
-        sentence = sentence_match.group().strip()
-        lines = sentence.splitlines()
+# All reported character offsets are Python string indices into the unmodified page text.
+Q_LABEL = r"(?:Q(?:uestion)?|प्रश्न|सवाल|પ્રશ્ન)"
+A_LABEL = r"(?:Ans(?:wer)?|A|उत्तर|जवाब|ઉત્તર|જવાબ)"
 
-        candidates = [
-            "\n".join(lines[i:]).strip()
-            for i in range(min(len(lines), 5))
-        ]
 
-        matches = []
+def marker(label):
+    return re.compile(rf"^[ \t]*{label}(?:[.]?[ \t]*(?P<number>\d{{1,4}}))?[ \t]*"
+                      r"[.:)\-][ \t]*(?P<content>[^\r\n]*)", re.I | re.M)
 
-        for original in candidates:
 
-            if not 15 <= len(original) <= 600:
-                continue
+QUESTION = marker(Q_LABEL)
+ANSWER = marker(A_LABEL)
+NUMBERED = re.compile(r"^[ \t]*(?P<number>\d{1,3})[.)](?!\d)[ \t]*(?P<content>[^\r\n]+)", re.M)
+OPTION = re.compile(r"(?:^|\s)[(]?[B-D][.)][ \t]*\S", re.I | re.M)
+INSTRUCTION = re.compile(r"\?|\b(?:explain|define|describe|calculate|draw|illustrate|solve|prove|"
+                         r"identify|list|state|write|compare|name)\b|लिखिए|बताइए|समझाइए|कीजिए|"
+                         r"चित्र|आकृति|बनाइए|आरेख|લખો|જણાવો|સમજાવો|વર્ણવો|ઓળખાવો|દોરો|આકૃતિ", re.I)
+PARAGRAPH = re.compile(r"(?:\r\n|\r(?!\n)|(?<!\r)\n)[ \t]*(?:\r\n|\r|\n)")
 
-            normalized = re.sub(
-                r"\s+", " ", original
-            )
 
-            for pattern in DEFINITION_PATTERNS[language]:
+def generate_id(page, question, answer):
+    fields = [page.get("source_path", page["source_filename"]), page["sha256"], page["page"],
+              normalize_for_comparison(question), normalize_for_comparison(answer)]
+    data = json.dumps(fields, ensure_ascii=False, separators=(",", ":")).encode()
+    return "Q-" + hashlib.sha256(data).hexdigest()[:32]
 
-                match = re.fullmatch(
-                    pattern,
-                    normalized,
-                    re.IGNORECASE
-                )
 
-                if not match:
-                    continue
+def draft(page, question, start, end, kind):
+    answer = page["text"][start:end]
+    flags = list(page.get("issues", []))
+    relevant = question if kind == "explicit_qa" else answer
+    if DIAGRAM_RE.search(relevant):
+        flags.append("DIAGRAM_REVIEW_REQUIRED")
+    if WORKED_RE.search(relevant):
+        flags.append("WORKED_EXPLANATION_REVIEW")
+    if page["extraction_method"] in {"tesserocr", "tesseract-cli"}:
+        flags.append("OCR_SOURCE_REVIEW")
+    return {k: page[k] for k in ("source_filename", "sha256", "page", "language", "extraction_method")} | {
+        "source_path": page.get("source_path", page["source_filename"]),
+        "draft_id": generate_id(page, question, answer), "question": question, "answer": answer,
+        "answer_start": start, "answer_end": end, "question_type": kind,
+        "ocr_confidence": page.get("ocr_confidence"), "status": "Draft", "reuse_status": "Unknown",
+        "review_status": "Pending", "issues": "; ".join(flags)}
 
-                term = match.group("term").strip()
 
-                if not is_valid_term(term, language):
-                    continue
-
-                if not valid_answer(original):
-                    continue
-
-                if original not in text:
-                    continue
-
-                matches.append((term, original))
-
-        if not matches:
+def question_blocks(text):
+    scan = re.sub(r"\r(?!\n)", "\n", text)  # Length-preserving view for line anchors.
+    markers = sorted([*QUESTION.finditer(scan), *NUMBERED.finditer(scan)], key=lambda m: m.start())
+    for i, match in enumerate(markers):
+        end = markers[i + 1].start() if i + 1 < len(markers) else len(text)
+        if match.re is NUMBERED and not INSTRUCTION.search(match["content"]):
             continue
+        answers = list(ANSWER.finditer(scan, match.end(), end))
+        question_end = answers[0].start() if answers else end
+        question = PARAGRAPH.split(text[match.start("content"):question_end], 1)[0].strip()
+        if not question:
+            continue
+        problem = "MISSING_EXPLICIT_ANSWER"
+        span = None
+        if answers:
+            label = answers[0]
+            raw = text[label.start("content"):end]
+            content = PARAGRAPH.split(raw, 1)[0]
+            value = content.strip()
+            different_number = (label["number"] and match["number"] and
+                                int(label["number"]) != int(match["number"]))
+            gap = text[match.end():label.start()]
+            separated = (bool(gap.strip()) and
+                         (match["content"].rstrip().endswith("?") or bool(PARAGRAPH.search(gap))))
+            choice_label = re.match(r"^[ \t]*A[.)]", label.group(), re.I)
+            next_is_list = (i + 1 < len(markers) and markers[i + 1].re is NUMBERED
+                            and not INSTRUCTION.search(markers[i + 1]["content"]))
+            if (len(answers) != 1 or different_number or separated or
+                    (choice_label and (match.re is NUMBERED or OPTION.search(raw))) or next_is_list
+                    or (value and len(value) > 1500)):
+                problem = "AMBIGUOUS_EXPLICIT_ANSWER"
+            elif value and any(c.isalnum() for c in value):
+                start = label.start("content") + len(content) - len(content.lstrip())
+                span = (start, start + len(value))
+        yield question, span, problem
 
-        term, answer = min(
-            matches,
-            key=lambda item: len(item[0])
-        )
 
-        question = QUESTION_TEMPLATES[
-            language
-        ].format(term=term)
+def extract_definitions(page):
+    text = page["text"]
+    language = page["language"]
+    # A labelled question, answer or option never supplies a standalone glossary term.
+    for para in re.finditer(r"[^\r\n]+(?:(?:\r\n|\n|\r)(?![ \t]*(?:\r|\n))[^\r\n]+)*", text):
+        for sentence in re.finditer(r".+?(?:[!?।]|(?<!\d)\.(?=\s|$)|\.(?!\d)(?=\s|$)|\Z)",
+                                    para.group(), re.S):
+            segment = sentence.group()
+            if segment.rstrip().endswith("?"):
+                continue
+            candidates = []
+            for line in re.compile(r"(?m)^[ \t]*(?=\S)").finditer(segment, max(0, len(segment.rstrip()) - 600)):
+                candidate = segment[line.end():].rstrip()
+                if not 12 <= len(candidate) <= 600:
+                    continue
+                pos = para.start() + sentence.start() + line.end()
+                line_start = max(text.rfind("\n", 0, pos), text.rfind("\r", 0, pos)) + 1
+                if any(rule.match(text, line_start) for rule in (QUESTION, ANSWER)):
+                    continue
+                normal = " ".join(candidate.split())
+                for pattern in DEFINITION_PATTERNS.get(language, ()):
+                    m = re.fullmatch(pattern, normal, re.I)
+                    if m and is_valid_term(m["term"], language):
+                        if m["term"].casefold().split()[0] in {"what", "which", "who", "why", "how"}:
+                            continue
+                        candidates.append((m["term"], line.end(), candidate))
+            if candidates:
+                # Keep wrapped terms intact. Skip clearly distinct all-caps headings.
+                term, offset, answer = candidates[0]
+                for alternate in candidates[1:]:
+                    if alternate[0][0].isupper() or answer.splitlines()[0].isupper():
+                        term, offset, answer = alternate
+                start = para.start() + sentence.start() + offset
+                yield draft(page, QUESTION_TEMPLATES[language].format(term=term),
+                            start, start + len(answer), "definition")
 
-        draft = create_draft(
-            page,
-            question,
-            answer,
-            "definition"
-        )
 
-        if DIAGRAM_RE.search(answer):
-            draft["issues"] += "; DIAGRAM_REVIEW_REQUIRED"
-
-        if WORKED_RE.search(answer):
-            draft["issues"] += "; WORKED_EXPLANATION_REVIEW"
-
-        drafts.append(draft)
-
-    return drafts
+def usable(page):
+    return (page["language"] in QUESTION_TEMPLATES and page["extraction_method"] != "failed"
+            and "UNREADABLE_PAGE" not in page.get("issues", ()))
 
 
-DEFINITION_PATTERNS["guj"][1] = (
-    r"^.+ને\s+"
-    r"(?P<term>[\u0A80-\u0AFF ]{2,60}?)"
-    r"\s+(?:કહે છે|કહેવાય છે)[।.]?$"
-)
+def generate_questions(pages):
+    drafts = {}
+    for page in pages:
+        if not usable(page):
+            continue
+        candidates = list(extract_definitions(page))
+        for question, span, _ in question_blocks(page["text"]):
+            if span:
+                candidates.append(draft(page, question, *span, "explicit_qa"))
+        for row in candidates:
+            key = row["draft_id"]
+            if key not in drafts or (row["answer_start"], row["answer"]) < (
+                    drafts[key]["answer_start"], drafts[key]["answer"]):
+                drafts[key] = row
+    return sorted(drafts.values(), key=lambda r: (r["source_path"], r["page"], r["draft_id"]))
 
-DEFINITION_PATTERNS["hin"][1] = (
-    r"^.+को\s+"
-    r"(?P<term>[\u0900-\u097F ]{2,60}?)"
-    r"\s+(?:कहते हैं|कहा जाता है)[।.]?$"
-)
+
+def detect_question_issues(pages):
+    issues = []
+    for page in pages:
+        if not usable(page):
+            continue
+        for question, span, problem in question_blocks(page["text"]):
+            flags = [] if span else [problem]
+            if DIAGRAM_RE.search(question):
+                flags.append("DIAGRAM_REQUIRED")
+            if WORKED_RE.search(question):
+                flags.append("WORKED_EXPLANATION_REQUIRED")
+            for flag in flags:
+                issues.append({k: page[k] for k in ("source_filename", "page", "language")} | {
+                    "source_path": page.get("source_path", page["source_filename"]),
+                    "issue": f"{flag}: {question}"})
+    return issues

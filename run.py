@@ -1,245 +1,89 @@
+"""Run the offline pipeline into a fresh, independently verifiable folder."""
 import argparse
 import json
-import hashlib
-import sys
-import time
 import platform
-import shlex
-from pathlib import Path
+import sys
+import tempfile
+import time
 from importlib.metadata import version
+from pathlib import Path
 
+import evaluate
+import generate
 import main as extractor
-import generate as generator
-
-from src.ocr import OCR_DPI, MIN_CONFIDENCE
-from tesserocr import tesseract_version
+from src.extractor import calculate_sha256
+from src import ocr
 
 
-def sha256(path):
-
-    hasher = hashlib.sha256()
-
-    with open(path, "rb") as file:
-
-        for block in iter(
-            lambda: file.read(65536), b""
-        ):
-            hasher.update(block)
-
-    return hasher.hexdigest()
+def create_manifest(root):
+    return [{"filename": p.name, "relative_path": p.relative_to(root).as_posix(),
+             "sha256": calculate_sha256(p), "size_bytes": p.stat().st_size}
+            for p in extractor.source_files(root)]
 
 
-def create_manifest(input_dir):
+def write_json(path, obj):
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    files = []
 
-    for path in sorted(input_dir.rglob("*")):
-
-        if not path.is_file():
-            continue
-
-        if path.suffix.lower() not in extractor.SUPPORTED_FORMATS:
-            continue
-
-        files.append({
-            "filename": path.name,
-            "relative_path": str(
-                path.relative_to(input_dir)
-            ),
-            "sha256": sha256(path),
-            "size_bytes": path.stat().st_size
-        })
-
-    return files
+def run(root, output):
+    root, output = Path(root).resolve(), Path(output).resolve()
+    if not root.is_dir() or root.is_relative_to(output) or output.is_relative_to(root):
+        raise ValueError("Provide an input folder and a separate output folder")
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        raise ValueError("Output already contains files. Choose a fresh folder.")
+    manifest = create_manifest(root)
+    if not manifest:
+        raise ValueError("No supported input files found")
+    start = time.perf_counter()
+    languages = ["eng", "hin", "guj"]
+    packs = [Path(ocr.TESSDATA) / f"{lang}.traineddata" for lang in languages]
+    deps = ["pypdf", "pypdfium2", "Pillow", "fonttools"] + (["tesserocr"] if ocr.PyTessBaseAPI else [])
+    code_root = Path(__file__).resolve().parent
+    code = sorted([code_root / name for name in ("main.py", "run.py", "generate.py", "evaluate.py")]
+                  + list((code_root / "src").glob("*.py")))
+    settings = {
+        "python_version": platform.python_version(), "platform": platform.platform(),
+        "tesseract_version": ocr.engine_version(), "backend": ocr.OCR_METHOD,
+        "ocr_dpi": ocr.OCR_DPI, "minimum_ocr_confidence": ocr.MIN_CONFIDENCE,
+        "max_pixels": ocr.MAX_PIXELS, "ocr_page_segmentation": "AUTO",
+        "languages": languages, "language_packs": {
+            lang: {"filename": p.name, "sha256": calculate_sha256(p)} for lang, p in zip(languages, packs)},
+        "dependencies": {d: version(d) for d in deps},
+        "source_code_sha256": {p.relative_to(code_root).as_posix(): calculate_sha256(p) for p in code},
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
+        work = Path(temporary) / "run"
+        extractor.main(root, work)
+        generate.main(work)
+        write_json(work / "input_manifest.json", manifest)
+        write_json(work / "run_settings.json", settings)
+        report = evaluate.evaluate(work, root)
+        if report["integrity_errors"]:
+            raise ValueError(f"Integrity check failed: {report['integrity_errors']}")
+        summary_path = work / "run_summary.json"
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        summary.update(input_files=len(manifest), runtime_seconds=round(time.perf_counter()-start, 2),
+                       missing_draft_languages=[l for l in languages if l not in summary["drafts_by_language"]])
+        write_json(summary_path, summary)
+        if output.exists():
+            output.rmdir()  # Only an empty destination can be replaced.
+        work.rename(output)
+    return summary
 
 
 def main():
-
-    parser = argparse.ArgumentParser(
-        description="EduOS Multilingual OCR and Question Generator"
-    )
-
-    parser.add_argument(
-        "--input",
-        default="input"
-    )
-
-    parser.add_argument(
-        "--output",
-        default="output"
-    )
-
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", default="input")
+    parser.add_argument("--output", default="output")
     args = parser.parse_args()
-
-    input_dir = Path(args.input).resolve()
-    output_dir = Path(args.output).resolve()
-
-    if not input_dir.is_dir():
-
-        parser.error(
-            f"Input directory not found: {input_dir}"
-        )
-
-    if (
-        output_dir == input_dir
-        or input_dir in output_dir.parents
-        or output_dir in input_dir.parents
-    ):
-        parser.error(
-            "Input and output directories must be separate."
-        )
-
-    output_dir.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
-    start = time.perf_counter()
-
-    manifest = create_manifest(input_dir)
-
-    if not manifest:
-        parser.error("No supported input files found.")
-
-    print("=" * 60)
-    print("EDUOS OCR AND QUESTION GENERATION")
-    print("=" * 60)
-
-    print("Input:", input_dir)
-    print("Output:", output_dir)
-    print("Files:", len(manifest))
-
-    # STEP 1: PDF extraction and OCR
-
-    extractor.main(
-        input_dir=input_dir,
-        output_dir=output_dir
-    )
-
-    # STEP 2: Question generation
-
-    generator.main(
-        output_dir=output_dir
-    )
-
-    # STEP 3: Save input manifest
-
-    with open(
-        output_dir / "input_manifest.json",
-        "w",
-        encoding="utf-8"
-    ) as file:
-
-        json.dump(
-            manifest,
-            file,
-            ensure_ascii=False,
-            indent=4
-        )
-
-    # STEP 4: Record run settings
-
-    settings = {
-        "python_version": platform.python_version(),
-        "platform": platform.platform(),
-        "tesseract_version": str(tesseract_version()),
-        "ocr_dpi": OCR_DPI,
-        "minimum_ocr_confidence": MIN_CONFIDENCE,
-        "ocr_page_segmentation": "AUTO",
-        "languages": ["eng", "hin", "guj"],
-        "language_packs": {},
-        "dependencies": {},
-        "command": shlex.join(
-            [sys.executable] + sys.argv
-        )
-    }
-
-    for lang in ["eng", "hin", "guj"]:
-
-        path = Path("tessdata") / f"{lang}.traineddata"
-
-        settings["language_packs"][lang] = {
-            "filename": path.name,
-            "sha256": sha256(path)
-        }
-
-    for package in [
-        "pypdf",
-        "pypdfium2",
-        "Pillow",
-        "tesserocr",
-        "pytest",
-        "fonttools"
-    ]:
-
-        settings["dependencies"][package] = version(
-            package
-        )
-
-    with open(
-        output_dir / "run_settings.json",
-        "w",
-        encoding="utf-8"
-    ) as file:
-
-        json.dump(
-            settings,
-            file,
-            ensure_ascii=False,
-            indent=4
-        )
-
-    # STEP 5: Update run summary
-
-    summary_path = output_dir / "run_summary.json"
-
-    with open(
-        summary_path,
-        encoding="utf-8"
-    ) as file:
-
-        summary = json.load(file)
-
-    summary["input_files"] = len(manifest)
-
-    summary["runtime_seconds"] = round(
-        time.perf_counter() - start,
-        2
-    )
-
-    summary["missing_draft_languages"] = [
-        lang for lang in ["eng", "hin", "guj"]
-        if summary["drafts_by_language"].get(lang, 0) == 0
-    ]
-
-    with open(
-        summary_path,
-        "w",
-        encoding="utf-8"
-    ) as file:
-
-        json.dump(
-            summary,
-            file,
-            ensure_ascii=False,
-            indent=4
-        )
-
-    print("\n" + "=" * 60)
-    print("EDUOS PIPELINE COMPLETE")
-    print("=" * 60)
-
-    print("Total files:", len(manifest))
-    print("Total pages:", summary["total_pages"])
-    print("Total drafts:", summary["total_drafts"])
-    print("Total issues:", summary["total_issues"])
-    print("Runtime:", summary["runtime_seconds"], "seconds")
-
-    print("\nAll output files:")
-
-    for path in sorted(output_dir.iterdir()):
-
-        print("-", path.name)
+    try:
+        summary = run(args.input, args.output)
+    except (ValueError, OSError) as error:
+        parser.exit(1, f"{error}\n")
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    if summary["failed_files"] or summary["failed_pages"]:
+        sys.exit(2)
 
 
 if __name__ == "__main__":

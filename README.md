@@ -70,4 +70,4 @@ The machine CSV preserves source text. When importing it into spreadsheet softwa
 
 ## Verification
 
-The audited project passed all 86 automated tests on macOS. The controlled demo generated eight drafts across English, Hindi and Gujarati. The detailed audit report and changelog are included in the private submission ZIP.
+The audited project passed all 86 automated tests on macOS. The controlled demo generated eight drafts across English, Hindi and Gujarati.

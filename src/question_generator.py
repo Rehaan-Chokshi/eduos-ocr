@@ -283,6 +283,10 @@ FACT_PATTERNS = {
     ),
     "hin": (
         r"(?:जन्म|मृत्यु|स्थापना)\s+(?:सन्[्.]?\s*)?(?P<value>\d{4})\s*(?:में|ई\.?स\.?)",
+        r"का\s+(?:मुख्य|प्रमुख)\s+छंद\s+(?P<value>[\u0900-\u097f]{2,30})\s+है(?=\s|[।.,]|$)",
+        r"की\s+रचना\s+(?P<value>[\u0900-\u097f]+(?:\s+[\u0900-\u097f]+){1,3})\s+में\s+हुई",
+        r"^\s*[\u0900-\u097f]+(?:\s+[\u0900-\u097f]+){0,2}?\s+"
+        r"(?P<value>(?:ऋषि\s+)?[\u0900-\u097f]+)\s+के\s+(?:पुत्र|पुत्री)\s+(?:थे|थी)[।.]$",
         r"की\s+रचना\s+(?P<value>अवधी|ब्रजभाषा|खड़ी बोली|हिंदी|संस्कृत|उर्दू)\s+में",
         r"(?P<value>[\u0900-\u097f]{2,35})\s+नामक\s+(?:हिंदी\s+)?(?:पत्रिका|उपन्यास|कहानी)\b",
         r"का\s+जन्म\s+(?P<value>[\u0900-\u097f]+(?:\s+[\u0900-\u097f]+){0,9})\s+में\s+हुआ",
@@ -362,6 +366,7 @@ def extract_facts(page):
     text = page["text"]
     language = page["language"]
     patterns = FACT_PATTERNS[language]
+    min_words, min_length = (6, 30) if language == "hin" else (7, 35)
     seen_values = set()
     # Blank exercise and metadata lines without moving any source offsets.
     first_line = re.search(r"(?m)^[ \t]*\S[^\r\n]*", text)
@@ -388,7 +393,7 @@ def extract_facts(page):
             normal = " ".join(raw.split())
             if "|" in normal or (page["language"] != "eng" and re.search(r"[A-Za-z]", normal)):
                 continue
-            if not 7 <= len(normal.split()) <= 50 or not 35 <= len(normal) <= 300:
+            if not min_words <= len(normal.split()) <= 50 or not min_length <= len(normal) <= 300:
                 if len(normal) <= 200:
                     previous.append(normal)
                 continue

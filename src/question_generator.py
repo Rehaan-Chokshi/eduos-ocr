@@ -32,8 +32,12 @@ DEFINITION_PATTERNS = {
     ],
 
     "guj": [
+        r"^[‘“'\"](?P<term>[\u0A80-\u0AFF -]{2,60})[’”'\"]"
+        r"\s*,?\s*(?:રૂઢિપ્રયોગનો|શબ્દનો|કહેવતનો)\s+અર્થ\s+"
+        r"[^.!?।]+?\s+(?:એવો થાય છે|થાય છે|એવો છે|છે)[.।]?$",
+
         r"^(?P<term>[\u0A80-\u0AFF ]{2,60}?)"
-        r"\s+એટલે\s+.+$",
+        r"\s+એટલે\s+(?P<meaning>.+)$",
 
         r"^.+ને\s+"
         r"(?P<term>[\u0A80-\u0AFF ]{2,60}?)"
@@ -201,6 +205,22 @@ def question_blocks(text):
         yield question, span, problem
 
 
+def is_gujarati_consequence(term, meaning):
+    subject = term.split()
+    predicate = meaning.rstrip(".।").split()
+    clause_endings = {
+        "છું", "છે", "છો", "છી", "છીએ", "હતો", "હતી", "હતું", "હતા", "રહે",
+        "દો", "માંડી", "પાકે", "સહી", "આવ્યા", "લીધો", "જુઓ", "આવતો", "દેખાય", "ધાવે",
+    }
+    return (
+        "તો" in subject
+        or subject[-1] in clause_endings
+        or subject[-1].endswith(("શે", "શો", "ીએ"))
+        or not predicate
+        or predicate[0] == "કે"
+    )
+
+
 def extract_definitions(page):
     text = page["text"]
     language = page["language"]
@@ -225,6 +245,9 @@ def extract_definitions(page):
                     m = re.fullmatch(pattern, normal, re.I)
                     if m and is_valid_term(m["term"], language):
                         if m["term"].casefold().split()[0] in {"what", "which", "who", "why", "how"}:
+                            continue
+                        meaning = m.groupdict().get("meaning")
+                        if meaning and is_gujarati_consequence(m["term"], meaning):
                             continue
                         candidates.append((m["term"], line.end(), candidate))
             if candidates:

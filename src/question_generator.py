@@ -261,6 +261,109 @@ def extract_definitions(page):
                             start, start + len(answer), "definition")
 
 
+FACT_PROMPTS = {
+    "eng": "Fill in the blank: {}",
+    "hin": "रिक्त स्थान भरिए: {}",
+    "guj": "ખાલી જગ્યા પૂરો: {}",
+}
+
+# Each match captures a value printed in the sentence. Rules are ordered by preference.
+FACT_PATTERNS = {
+    "eng": (
+        r"\b(?:born|died|published|founded|established|introduced)\s+in\s+(?P<value>\d{4})\b",
+        r"\b(?:born|died)\s+(?:in|at)\s+(?P<value>[A-Z][a-z]+(?:[ -][A-Z][a-z]+){0,4})\b",
+        r"\b(?P<value>\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|"
+        r"twenty|thirty|forty|fifty)\s+(?:kilometres?|kilometers?|metres?|meters?|percent|years?|"
+        r"weeks?|months?)\b",
+        r"\b(?:lived|worked|studied|settled|stayed|arrived|enrolled)\s+(?:in|at)\s+"
+        r"(?P<value>[A-Z][a-z]+(?:[ -][A-Z][a-z]+){0,4})\b",
+        r"\b(?P<value>[A-Z][a-z]{2,}(?: [A-Z][a-z]{2,}){1,3})\s+"
+        r"(?:wrote|discovered|invented|founded|established|visited|arrived|returned|"
+        r"opened|decided|remembered|asked|told|explained|taught|studied|rushed)\b",
+    ),
+    "hin": (
+        r"(?:जन्म|मृत्यु|स्थापना)\s+(?:सन्[्.]?\s*)?(?P<value>\d{4})\s*(?:में|ई\.?स\.?)",
+        r"की\s+रचना\s+(?P<value>अवधी|ब्रजभाषा|खड़ी बोली|हिंदी|संस्कृत|उर्दू)\s+में",
+        r"(?P<value>[\u0900-\u097f]{2,35})\s+नामक\s+(?:हिंदी\s+)?(?:पत्रिका|उपन्यास|कहानी)\b",
+        r"का\s+जन्म\s+(?P<value>[\u0900-\u097f]+(?:\s+[\u0900-\u097f]+){0,9})\s+में\s+हुआ",
+        r"(?<![\w–-])(?P<value>\d+(?:\.\d+)?|एक|दो|तीन|चार|पाँच|पांच|छह|सात|आठ|नौ|दस|बीस|तीस|पचास)"
+        r"\s+(?:किलोमीटर|मीटर|प्रतिशत|वर्ष|साल|महीने|सप्ताह)(?=\s|[।.,]|$)",
+        r"[‘“'`](?P<value>[\u0900-\u097f][\u0900-\u097f ]{2,60})[’”'`]\s*"
+        r"(?:नामक|के नाम से|(?:एक\s+)?(?:काव्य|कहानी|उपन्यास|पत्रिका))",
+    ),
+    "guj": (
+        r"(?:જન્મ|અવસાન|સ્થાપના)\s*(?:ઈ\.?સ\.?\s*)?(?P<value>\d{4})(?:માં|\s+માં)",
+        r"નો\s+જન્મ\s+(?P<value>[\u0a80-\u0aff]+(?:\s+[\u0a80-\u0aff]+){0,9})\s+થયો",
+        r"(?<![\w–-])(?P<value>\d+(?:\.\d+)?|એક|બે|ત્રણ|ચાર|પાંચ|છ|સાત|આઠ|નવ|દસ|વીસ|ત્રીસ|પચાસ)"
+        r"\s+(?:કિલોમીટર|મીટર|ટકા|વર્ષ|મહિના|અઠવાડિયા)(?=\s|[.,।]|$)",
+        r"[‘“'`](?P<value>[\u0a80-\u0aff][\u0a80-\u0aff ]{2,60})[’”'`]\s*"
+        r"(?:નામ[ેની]|(?:એમનો|તેમનો|તેમની)\s+(?:કાવ્યસંગ્રહ|નવલકથા|કૃતિ)|"
+        r"(?:નામની\s+)?(?:નવલકથા|કાવ્યસંગ્રહ|નાટક|સંસ્થા))",
+    ),
+}
+FACT_PATTERNS = {
+    language: tuple(re.compile(pattern) for pattern in patterns)
+    for language, patterns in FACT_PATTERNS.items()
+}
+FACT_SENTENCE = re.compile(r"[^!?।]+?(?:[!?।]|(?<!\d)\.(?=\s|$)|\.(?!\d)(?=\s|$)|\Z)", re.S)
+NON_FACT_LINE = re.compile(
+    r"^\s*(?:\(?\d+[.)]|\([A-Da-d]\)|[A-D][.)]|[•*>])|\?|"
+    r"__|\.{3}|…|ISBN|https?://|www\.|"
+    r"\b(?:choose|select|underline|fill in the blank|match the following)\b|"
+    r"प्रश्न|लिखिए|विकल्प|રિક્ત|પ્રશ્ન|વિકલ્પ|જવાબ\s+લખો|ખાલી\s+જગ્યા|"
+    r"વિદ્યાર્થી[- ]પ્રવૃત્તિ|વાંચો|વાંચવા|જુઓ|શિક્ષકની ભૂમિકા|"
+    r"\b(?:copyright|acknowledg\w*|publication department|all rights reserved|NCERT)\b",
+    re.I,
+)
+
+
+def extract_facts(page):
+    """Create at most one grounded cloze per prose sentence."""
+    text = page["text"]
+    patterns = FACT_PATTERNS[page["language"]]
+    seen_values = set()
+    # Blank exercise and metadata lines without moving any source offsets.
+    scan = re.sub(
+        r"(?m)[^\r\n]+",
+        lambda line: " " * len(line[0]) if (
+            NON_FACT_LINE.search(line[0]) or QUESTION.match(line[0]) or ANSWER.match(line[0])
+        ) else line[0],
+        text,
+    )
+    for paragraph in re.finditer(r"[^\r\n]+(?:(?:\r\n|\n|\r)(?![ \t]*(?:\r|\n))[^\r\n]+)*", scan):
+        for sentence in FACT_SENTENCE.finditer(paragraph.group()):
+            segment = sentence.group()
+            raw = segment.strip()
+            if (not raw.endswith((".", "।")) or len(raw.splitlines()) > 4
+                    or (page["language"] == "eng" and not raw.lstrip()[:1].isupper())):
+                continue
+            raw_start = paragraph.start() + sentence.start() + len(segment) - len(segment.lstrip())
+            if raw != text[raw_start:raw_start + len(raw)]:
+                continue
+            normal = " ".join(raw.split())
+            if "|" in normal or (page["language"] != "eng" and re.search(r"[A-Za-z]", normal)):
+                continue
+            if not 7 <= len(normal.split()) <= 50 or not 35 <= len(normal) <= 300:
+                continue
+            for pattern in patterns:
+                match = pattern.search(raw)
+                if not match:
+                    continue
+                value = match["value"]
+                first, last = match.span("value")
+                if any(ch.isdecimal() for ch in raw) and "OCR_NUMERIC_DISAGREEMENT" in page.get("issues", ()):
+                    continue
+                key = normalize_for_comparison(value)
+                if (len(value) > 80 or key in seen_values
+                        or normal.casefold().count(key.casefold()) != 1):
+                    continue
+                question = " ".join((raw[:first] + "____" + raw[last:]).split())
+                seen_values.add(key)
+                yield draft(page, FACT_PROMPTS[page["language"]].format(question),
+                            raw_start + first, raw_start + last, "factual_cloze")
+                break
+
+
 def usable(page):
     return (page["language"] in QUESTION_TEMPLATES and page["extraction_method"] != "failed"
             and "UNREADABLE_PAGE" not in page.get("issues", ()))
@@ -275,6 +378,7 @@ def generate_questions(pages):
         for question, span, _ in question_blocks(page["text"]):
             if span:
                 candidates.append(draft(page, question, *span, "explicit_qa"))
+        candidates.extend(extract_facts(page))
         for row in candidates:
             key = row["draft_id"]
             if key not in drafts or (row["answer_start"], row["answer"]) < (

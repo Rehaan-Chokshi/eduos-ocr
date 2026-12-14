@@ -83,3 +83,20 @@ def test_month_alone_does_not_resolve_a_pronoun():
     row, = generate_questions([page])
     assert not row["question"].startswith("Context:")
     assert "QUESTION_CONTEXT_REVIEW" in row["issues"]
+
+
+@pytest.mark.parametrize(
+    ("source", "answer"),
+    [
+        ("रामचरितमानस का मुख्य छंद चौपाई है।", "चौपाई"),
+        ("विनयपत्रिका की रचना गेय पदों में हुई है।", "गेय पदों"),
+        ("परशुराम ऋषि जमदग्नि के पुत्र थे।", "ऋषि जमदग्नि"),
+    ],
+)
+def test_hindi_literary_and_relationship_facts(source, answer):
+    page = make_page(source, "hin", page=7)
+    # Some pages have digit discrepancies elsewhere. This sentence has no digits.
+    page["issues"] = ["OCR_NUMERIC_DISAGREEMENT"]
+    row, = generate_questions([page])
+    assert row["question_type"] == "factual_cloze"
+    assert row["answer"] == source[row["answer_start"]:row["answer_end"]] == answer

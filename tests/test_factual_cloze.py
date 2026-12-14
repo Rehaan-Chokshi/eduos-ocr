@@ -48,3 +48,8 @@ def test_duplicate_value_on_one_page_is_suppressed():
 def test_does_not_blank_only_one_end_of_a_numeric_range():
     page = make_page("वह उन्नीस-बीस वर्ष का युवक था और वह आश्रम में रहता था।", "hin")
     assert generate_questions([page]) == []
+
+
+def test_gujarati_number_inside_a_word_is_not_a_blank():
+    page = make_page("ચિત્તાની જિંદગી સામાન્ય હોય છે, પણ રાજા ચોવીસ વર્ષ જીવ્યો.", "guj")
+    assert generate_questions([page]) == []

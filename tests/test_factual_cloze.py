@@ -53,3 +53,33 @@ def test_does_not_blank_only_one_end_of_a_numeric_range():
 def test_gujarati_number_inside_a_word_is_not_a_blank():
     page = make_page("ચિત્તાની જિંદગી સામાન્ય હોય છે, પણ રાજા ચોવીસ વર્ષ જીવ્યો.", "guj")
     assert generate_questions([page]) == []
+
+
+def test_same_page_context_resolves_english_pronoun_without_changing_answer():
+    source = "The veterinarian was treating Tricki. In two weeks he was running around the yard again."
+    row, = generate_questions([make_page(source)])
+    assert row["question"].startswith("Context: The veterinarian was treating Tricki. Fill in the blank:")
+    assert row["answer"] == source[row["answer_start"]:row["answer_end"]] == "two"
+
+
+def test_context_does_not_reveal_answer_and_unresolved_reference_is_flagged():
+    source = "The veterinarian treated Tricki for two weeks. In two weeks he was running around the yard again."
+    rows = generate_questions([make_page(source)])
+    # The short source sentence contains the answer and cannot be used as context.
+    assert all(not row["question"].startswith("Context:") for row in rows)
+    row, = generate_questions([make_page("In two weeks he was running around the yard again.")])
+    assert "QUESTION_CONTEXT_REVIEW" in row["issues"]
+
+
+def test_running_header_is_excluded_without_shifting_answer_offsets():
+    source = "Stories from School48\nBholi was seven years old when Mangla was married."
+    row, = generate_questions([make_page(source)])
+    assert row["question"] == "Fill in the blank: Bholi was ____ years old when Mangla was married."
+    assert row["answer_start"] == source.index("seven")
+
+
+def test_month_alone_does_not_resolve_a_pronoun():
+    page = make_page("He worked there in July. For two weeks he studied the house carefully.")
+    row, = generate_questions([page])
+    assert not row["question"].startswith("Context:")
+    assert "QUESTION_CONTEXT_REVIEW" in row["issues"]

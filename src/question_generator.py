@@ -419,6 +419,47 @@ def extract_facts(page):
             previous.append(normal)
 
 
+GUJARATI_GLOSSARY_HEADING = re.compile(
+    r"(?m)^[ \t]*\(?(?:શબ્દસમૂહ માટે એક શબ્દ|પારિભાષિક શબ્દો|શબ્દાર્થ)\)?[ \t]*[:：]?[ \t]*\r?$"
+)
+GUJARATI_GLOSSARY_ROW = re.compile(
+    r"^[ \t]*(?P<term>[\u0a80-\u0aff]+(?:[ \t]+[\u0a80-\u0aff]+){0,2})"
+    r"[ \t]+[-–—][ \t]+(?P<meaning>[^\r\n]+?)\s*$"
+)
+GUJARATI_MEANING = re.compile(r"[\u0a80-\u0aff\u200c\u200d,;() .]+")
+GLOSSARY_SECTION_END = re.compile(r"^(?:સ્વાધ્યાય|વિરુદ્ધાર્થી|તળપદા શબ્દો|ભાષા-અભિવ્યક્તિ)\s*[:：]?$")
+
+
+def extract_gujarati_glossary(page):
+    """Read isolated term–meaning rows within a labelled glossary."""
+    if page["language"] != "guj":
+        return
+
+    text = page["text"]
+    for heading in GUJARATI_GLOSSARY_HEADING.finditer(text):
+        rows = []
+        lines = re.finditer(r"[^\r\n]+", text[heading.end():])
+        for index, line in enumerate(lines):
+            if index >= 35 or GLOSSARY_SECTION_END.fullmatch(line[0].strip()):
+                break
+            match = GUJARATI_GLOSSARY_ROW.fullmatch(line[0])
+            if not match:
+                if rows and line[0].strip():
+                    break
+                continue
+            term, meaning = match["term"], match["meaning"]
+            if (not is_valid_term(term, "guj") or not 3 <= len(meaning) <= 120
+                    or not GUJARATI_MEANING.fullmatch(meaning) or not any(c.isalpha() for c in meaning)):
+                continue
+            start = heading.end() + line.start()
+            rows.append((term, start + match.start("meaning"), start + match.end("meaning")))
+
+        # A lone dash pair can be ordinary prose or a damaged multi-column row.
+        if len(rows) >= 2:
+            for term, start, end in rows:
+                yield draft(page, f"{term}નો અર્થ શું છે?", start, end, "glossary")
+
+
 def usable(page):
     return (page["language"] in QUESTION_TEMPLATES and page["extraction_method"] != "failed"
             and "UNREADABLE_PAGE" not in page.get("issues", ()))
@@ -434,6 +475,7 @@ def generate_questions(pages):
             if span:
                 candidates.append(draft(page, question, *span, "explicit_qa"))
         candidates.extend(extract_facts(page))
+        candidates.extend(extract_gujarati_glossary(page))
         for row in candidates:
             key = row["draft_id"]
             if key not in drafts or (row["answer_start"], row["answer"]) < (

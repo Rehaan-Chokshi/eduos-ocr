@@ -317,20 +317,65 @@ NON_FACT_LINE = re.compile(
 )
 
 
+CONTEXT_CUES = {
+    "eng": re.compile(r"^(?:and |but )?(?:he|she|they|it|this|that)\b|"
+                      r"\b(?:he|she|they|her|his)\b", re.I),
+    "hin": re.compile(r"(?<!\S)(?:वह|वे|उसने|उन्होंने|उनका|इसने)(?=\s|[।,]|$)"),
+    "guj": re.compile(r"(?<!\S)(?:તેમની|તેમનો|એમનો|તેઓ|અમારે)(?=\s|[.,।]|$)"),
+}
+RUNNING_HEADER = re.compile(r"[A-Za-z][A-Za-z'’ -]{5,80}\d{1,3}")
+ENGLISH_REFERENT = re.compile(r"(?<!^)\b[A-Z][a-z]{2,}\b")
+NAMED_SENTENCE_START = re.compile(r"^[A-Z][a-z]{2,} (?:made|wrote|arrived|returned|visited|founded)\b")
+ENGLISH_NON_REFERENTS = {
+    "I", "He", "She", "They", "The", "This", "That", "It", "But", "And", "Then", "However",
+    "When", "While", "After", "Before", "For", "Now", "Next", "January", "February", "March",
+    "April", "May", "June", "July", "August", "September", "October", "November", "December",
+}
+
+
+def has_english_referent(sentence):
+    if NAMED_SENTENCE_START.match(sentence):
+        return sentence.split()[0] not in ENGLISH_NON_REFERENTS
+    if CONTEXT_CUES["eng"].match(sentence) and not re.search(r"calling her|known as|named", sentence, re.I):
+        return False
+    return any(word not in ENGLISH_NON_REFERENTS for word in ENGLISH_REFERENT.findall(sentence))
+
+
+def fact_context(previous, answer):
+    """Return nearby source sentences with a plausible referent and no answer leak."""
+    answer_pattern = re.compile(r"(?<!\w)" + re.escape(" ".join(answer.split())) + r"(?!\w)", re.I)
+    selected = []
+    for source_sentence in reversed(previous):
+        if answer_pattern.search(source_sentence):
+            break
+        selected.insert(0, source_sentence)
+        context = " ".join(selected)
+        if len(context) > 300:
+            break
+        if has_english_referent(source_sentence):
+            return context
+    return ""
+
+
 def extract_facts(page):
     """Create at most one grounded cloze per prose sentence."""
     text = page["text"]
-    patterns = FACT_PATTERNS[page["language"]]
+    language = page["language"]
+    patterns = FACT_PATTERNS[language]
     seen_values = set()
     # Blank exercise and metadata lines without moving any source offsets.
+    first_line = re.search(r"(?m)^[ \t]*\S[^\r\n]*", text)
     scan = re.sub(
         r"(?m)[^\r\n]+",
         lambda line: " " * len(line[0]) if (
             NON_FACT_LINE.search(line[0]) or QUESTION.match(line[0]) or ANSWER.match(line[0])
+            or (first_line and line.start() == first_line.start()
+                and RUNNING_HEADER.fullmatch(line[0].strip()))
         ) else line[0],
         text,
     )
     for paragraph in re.finditer(r"[^\r\n]+(?:(?:\r\n|\n|\r)(?![ \t]*(?:\r|\n))[^\r\n]+)*", scan):
+        previous = []
         for sentence in FACT_SENTENCE.finditer(paragraph.group()):
             segment = sentence.group()
             raw = segment.strip()
@@ -344,6 +389,8 @@ def extract_facts(page):
             if "|" in normal or (page["language"] != "eng" and re.search(r"[A-Za-z]", normal)):
                 continue
             if not 7 <= len(normal.split()) <= 50 or not 35 <= len(normal) <= 300:
+                if len(normal) <= 200:
+                    previous.append(normal)
                 continue
             for pattern in patterns:
                 match = pattern.search(raw)
@@ -359,9 +406,17 @@ def extract_facts(page):
                     continue
                 question = " ".join((raw[:first] + "____" + raw[last:]).split())
                 seen_values.add(key)
-                yield draft(page, FACT_PROMPTS[page["language"]].format(question),
-                            raw_start + first, raw_start + last, "factual_cloze")
+                needs_context = bool(CONTEXT_CUES[language].search(question))
+                context = fact_context(previous[-3:], value) if needs_context and language == "eng" else ""
+                prompt = FACT_PROMPTS[language].format(question)
+                if context:
+                    prompt = f"Context: {context} {prompt}"
+                row = draft(page, prompt, raw_start + first, raw_start + last, "factual_cloze")
+                if needs_context and not context:
+                    row["issues"] = "; ".join(filter(None, (row["issues"], "QUESTION_CONTEXT_REVIEW")))
+                yield row
                 break
+            previous.append(normal)
 
 
 def usable(page):

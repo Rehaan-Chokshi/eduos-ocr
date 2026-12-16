@@ -530,6 +530,8 @@ def generate_questions(pages):
             rows, _ = glossaries[path, digest, number]
             if not rows and glossaries.get((path, digest, number - 1), ([], False))[1]:
                 rows, _ = _hindi_glossary(page, continuation=True)
+            if not rows:
+                rows = _column_glossary(page)
             for term, start, end in rows:
                 candidates.append(draft(page, f"‘{term}’ का अर्थ क्या है?", start, end, "glossary"))
         for row in candidates:
@@ -642,3 +644,48 @@ def extract_gujarati_keys(page):
                     continue
                 question = "સંધિવિગ્રહ કરો – " + stem
             yield draft(page, question, start, start + len(answer), "explicit_qa")
+
+
+def _column_glossary(page):
+    """Require two stable columns below a heading and unambiguous row geometry."""
+    geometry = page.get("ocr_lines")
+    if not geometry or len(geometry) > 300:
+        return
+    lines = list(re.finditer(r"\S[^\r\n]*", page["text"]))
+    if len(lines) != len(geometry):
+        return
+    headers = [g for line, g in zip(lines, geometry) if _HINDI_HEADING.fullmatch(line[0].rstrip())]
+    if len(headers) != 1:
+        return
+    _, top, height, _ = headers[0]
+    body = [(g, line) for g, line in zip(geometry, lines) if g[1] > top and 0 < g[2] <= 2 * height]
+    if height <= 0 or len(body) < 6:
+        return
+    x = min(g[0] for g, _ in body)
+    left = [(g, line) for g, line in body if g[0] - x < height]
+    right = [(g, line) for g, line in body if g[0] - x >= 4 * height]
+    if len(left) < 3 or len(right) < 3 or len(left) + len(right) != len(body):
+        return
+    if max(g[0] for g, _ in right) - min(g[0] for g, _ in right) >= height:
+        return
+    left.sort(key=lambda item: item[0][1])
+    pairs = []
+    for i, ((_, y, h, confidence), term_line) in enumerate(left):
+        if i and y - left[i-1][0][1] <= height:
+            return
+        bottom = left[i+1][0][1] if i+1 < len(left) else y + 3 * height
+        matches = [(g, line) for g, line in right if y - height/2 <= g[1] < bottom - height/2]
+        if len(matches) != 1:
+            continue
+        (_, center, size, score), answer = matches[0]
+        if min(confidence, score) < 82 or abs(center - y) > min(h, size) / 2:
+            continue
+        term, meaning = term_line[0].rstrip(), answer[0].rstrip()
+        if not re.fullmatch(rf"{_HINDI_WORD}(?:[ /-]{_HINDI_WORD}){{0,2}}", term):
+            continue
+        if not re.fullmatch(rf"{_HINDI_WORD}(?:,?[ -]{_HINDI_WORD})*(?: \({_HINDI_WORD}\))?", meaning):
+            continue
+        if term != meaning and len(meaning) <= 120:
+            pairs.append((term, answer.start(), answer.start() + len(meaning)))
+    if len(pairs) >= 2:
+        yield from pairs

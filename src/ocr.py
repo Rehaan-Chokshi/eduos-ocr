@@ -1,5 +1,6 @@
 """Offline Tesseract recognition. Preserve engine text, including line breaks."""
 import csv
+import io
 import math
 import os
 import subprocess
@@ -43,7 +44,28 @@ def preprocess_image(image):
     return ImageOps.autocontrast(ImageOps.grayscale(image))
 
 
-def _cli_ocr(image, languages):
+def _capture_lines(text, rows, layout):
+    """Retain geometry only when TSV words align exactly with OCR text."""
+    groups = {}
+    for row in rows:
+        if row["level"] == "5":
+            key = tuple(row[k] for k in ("page_num", "block_num", "par_num", "line_num"))
+            groups.setdefault(key, []).append(row)
+    lines = [line for line in text.splitlines() if line.strip()]
+    if len(lines) != len(groups):
+        return
+    result = []
+    for line, words in zip(lines, groups.values()):
+        if line.split() != [word["text"] for word in words]:
+            return
+        top = min(int(w["top"]) for w in words)
+        bottom = max(int(w["top"]) + int(w["height"]) for w in words)
+        result.append([int(words[0]["left"]), (top + bottom) // 2, bottom - top,
+                       int(min(float(w["conf"]) for w in words))])
+    layout.extend(result)
+
+
+def _cli_ocr(image, languages, layout=None):
     with tempfile.TemporaryDirectory() as directory:
         base = Path(directory) / "result"
         image_path = base.with_suffix(".png")
@@ -59,30 +81,40 @@ def _cli_ocr(image, languages):
             raise RuntimeError(result.stderr.strip().replace(directory, "<temp>"))
         with base.with_suffix(".tsv").open(encoding="utf-8", newline="") as stream:
             rows = csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE)
-            scores = [float(r["conf"]) for r in rows if r["level"] == "5"]
+            words = [r for r in rows if r["level"] == "5"]
+            scores = [float(r["conf"]) for r in words]
         confidence = int(sum(scores) / len(scores)) if scores else 0
-        return base.with_suffix(".txt").read_bytes().decode("utf-8").strip(), confidence
+        text = base.with_suffix(".txt").read_bytes().decode("utf-8").strip()
+        if layout is not None and "शब्द" in text:
+            _capture_lines(text, words, layout)
+        return text, confidence
 
 
-def perform_ocr(image, language):
+def perform_ocr(image, language, layout=None):
     check_size(*image.size)
     image = preprocess_image(image)
     languages = {"eng": "eng", "hin": "hin+eng", "guj": "guj+eng"}.get(language, "eng+hin+guj")
     if PyTessBaseAPI is None:
-        return _cli_ocr(image, languages)
+        return _cli_ocr(image, languages, layout)
     with PyTessBaseAPI(path=TESSDATA, lang=languages, psm=PSM.AUTO) as api:
         api.SetImage(image)
-        return api.GetUTF8Text().strip(), api.MeanTextConf()
+        text = api.GetUTF8Text().strip()
+        if layout is not None and "शब्द" in text and hasattr(api, "GetTSVText"):
+            fields = "level page_num block_num par_num line_num word_num left top width height conf text"
+            rows = csv.DictReader(io.StringIO(api.GetTSVText(0)), fieldnames=fields.split(),
+                                  delimiter="\t", quoting=csv.QUOTE_NONE)
+            _capture_lines(text, rows, layout)
+        return text, api.MeanTextConf()
 
 
-def recognize_pdf_page(document, page_number, language):
+def recognize_pdf_page(document, page_number, language, layout=None):
     page = document[page_number - 1]
     try:
         scale = OCR_DPI / 72
         check_size(*(math.ceil(s * scale) for s in page.get_size()))
         bitmap = page.render(scale=scale)
         try:
-            return perform_ocr(bitmap.to_pil(), language)
+            return perform_ocr(bitmap.to_pil(), language, layout)
         finally:
             bitmap.close()
     finally:

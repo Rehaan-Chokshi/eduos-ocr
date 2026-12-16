@@ -470,7 +470,50 @@ def usable(page):
             and "UNREADABLE_PAGE" not in page.get("issues", ()))
 
 
+_HINDI_HEADING = re.compile(r"(?:शब्द|शबन्द)\s*[-–—]\s*संपदा|शब्दार्थ")
+_HINDI_WORD = r"[अ-हक़-य़][ँ-ःअ-ह़ा-्क़-य़\u200c\u200d]*"
+_HINDI_ROW = re.compile(
+    rf"({_HINDI_WORD})[ \t]+[-–—]\.{{0,2}}[ \t]+"
+    rf"({_HINDI_WORD}(?:,?[ \t]+{_HINDI_WORD}){{0,9}})"
+)
+
+
+def _hindi_glossary(page, continuation=False):
+    """Return exact row spans and whether the glossary reaches the footer."""
+    rows = []
+    active = continuation
+    for line in re.finditer(r"\S[^\r\n]*", page["text"]):
+        raw = line[0].rstrip()
+        if _HINDI_HEADING.fullmatch(raw):
+            active = True
+            continue
+        if not active:
+            continue
+        if re.fullmatch(r"Reprint \d{4}-\d{2}", raw):
+            break
+        pair = _HINDI_ROW.fullmatch(raw)
+        if pair:
+            term, meaning = pair.groups()
+            if 2 <= len(term) <= 32 and len(meaning) >= 2 and term != meaning:
+                rows.append((term, line.start() + pair.start(2), line.start() + pair.end(2)))
+        elif re.match(r"^\S+\s+(?:[-–—+]|[अ-ह]\.\s)", raw):
+            # Reject this damaged row without shifting later pairs.
+            continue
+        elif continuation and not rows and line.start() < 5 and re.fullmatch(_HINDI_WORD, raw):
+            continue  # single-word running title
+        else:
+            active = False
+    return (rows, active) if len(rows) >= 2 else ([], False)
+
+
+def _hindi_page_key(page):
+    return (page.get("source_path", page["source_filename"]), page["sha256"], page["page"])
+
+
 def generate_questions(pages):
+    pages = list(pages)
+    glossaries = {_hindi_page_key(p): _hindi_glossary(p) for p in pages
+                  if usable(p) and p["language"] == "hin"}
     drafts = {}
     for page in pages:
         if not usable(page):
@@ -482,6 +525,13 @@ def generate_questions(pages):
         candidates.extend(extract_facts(page))
         candidates.extend(extract_gujarati_glossary(page))
         candidates.extend(extract_gujarati_keys(page))
+        if page["language"] == "hin":
+            path, digest, number = _hindi_page_key(page)
+            rows, _ = glossaries[path, digest, number]
+            if not rows and glossaries.get((path, digest, number - 1), ([], False))[1]:
+                rows, _ = _hindi_glossary(page, continuation=True)
+            for term, start, end in rows:
+                candidates.append(draft(page, f"‘{term}’ का अर्थ क्या है?", start, end, "glossary"))
         for row in candidates:
             key = row["draft_id"]
             if key not in drafts or (row["answer_start"], row["answer"]) < (

@@ -481,6 +481,7 @@ def generate_questions(pages):
                 candidates.append(draft(page, question, *span, "explicit_qa"))
         candidates.extend(extract_facts(page))
         candidates.extend(extract_gujarati_glossary(page))
+        candidates.extend(extract_gujarati_keys(page))
         for row in candidates:
             key = row["draft_id"]
             if key not in drafts or (row["answer_start"], row["answer"]) < (
@@ -505,3 +506,89 @@ def detect_question_issues(pages):
                     "source_path": page.get("source_path", page["source_filename"]),
                     "issue": f"{flag}: {question}"})
     return issues
+
+
+_KEY_NUMBER = re.compile(r"\(([0-9૦-૯]{1,2})\)")
+_WORD = r"[અ-હ][અ-હાિીુૂૃેૈોૌંઃ્\u200c\u200d]*"
+
+
+def _numbered_items(line, offset):
+    markers = list(_KEY_NUMBER.finditer(line))
+    if len(markers) < 2 or line[:markers[0].start()].strip():
+        return []
+    items = []
+    for i, marker in enumerate(markers):
+        if int(marker[1]) != i + 1:
+            return []
+        end = markers[i + 1].start() if i + 1 < len(markers) else len(line)
+        raw = line[marker.end():end]
+        if not raw.strip() or re.search(r"\(\d", raw):
+            return []
+        items.append((raw.strip(), offset + marker.end() + len(raw) - len(raw.lstrip())))
+    return items
+
+
+def extract_gujarati_keys(page):
+    """Match local sandhi exercises only. Keep the printed answer span intact."""
+    if page["language"] != "guj":
+        return
+    lines = list(re.finditer(r"(?m)^[^\r\n]+", page["text"]))
+    for i, line in enumerate(lines):
+        header = line[0].strip()
+        join = bool(re.fullmatch(r"નીચેના શબ્દોની સંધિ કરો\s*[:ઃ]", header))
+        if not join and not re.fullmatch(r"કેટલાક શબ્દોનો સંધિવિગ્રહ કરીએ\s*\?", header):
+            continue
+        body = lines[i+1:i+16]
+        for j, key in enumerate(body):
+            label = re.match(r"\s*(?:ઉત્તર|જવાબ)\s*[:ઃ]\s*", key[0])
+            if label:
+                break
+        else:
+            continue
+        answers = _numbered_items(key[0][label.end():], key.start() + label.end())
+        if not answers:
+            continue
+        if join:
+            if j != 1:
+                continue
+            questions = _numbered_items(body[0][0], body[0].start())
+        else:
+            # OCR can interleave option columns. Require consecutive stem rows.
+            questions = []
+            for index, row in enumerate(body[:j]):
+                m = re.match(rf"\s*\(([0-9૦-૯]+)\)\s*({_WORD})\s+\(ક\)", row[0])
+                if m:
+                    if len(questions) != index or int(m[1]) != len(questions) + 1:
+                        questions = []
+                        break
+                    questions.append((m[2], 0))
+                elif re.search(r"\(\d", row[0]) or "સંધિવિગ્રહ કરીએ" in row[0]:
+                    questions = []
+                    break
+        if len(questions) != len(answers):
+            continue
+        for (stem, _), (answer, start) in zip(questions, answers):
+            if not join:
+                option = re.fullmatch(r"\([કખગઘ]\)\s+(.+)", answer)
+                if not option:
+                    continue
+                start += option.start(1)
+                answer = option[1]
+            parts = re.fullmatch(rf"({_WORD})્[\u200c\u200d]*\s*\+\s*({_WORD})",
+                                 stem if join else answer)
+            if not parts:
+                continue
+            left, right = parts.groups()
+            # Check the boundary consonant and both unchanged portions.
+            if join:
+                if left[-1] != "ત" or not right.startswith(("મ", "ન")):
+                    continue
+                if answer != left[:-1] + "ન્" + right:
+                    continue
+                question = "સંધિ કરો – " + stem
+            else:
+                voiced = {"ક": "ગ", "ટ": "ડ", "ત": "દ"}.get(left[-1])
+                if not voiced or stem != (left[:-1] + voiced if right.startswith(("દ", "ગ")) else left) + "્" + right:
+                    continue
+                question = "સંધિવિગ્રહ કરો – " + stem
+            yield draft(page, question, start, start + len(answer), "explicit_qa")

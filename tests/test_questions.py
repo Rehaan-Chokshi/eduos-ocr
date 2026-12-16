@@ -206,3 +206,78 @@ def test_unreadable_page():
     page["issues"] = ["UNREADABLE_PAGE"]
 
     assert generate_questions([page]) == []
+
+
+def test_hindi_glossary_offsets_and_section_end():
+    text = ("शब्द-संपदा\r\nनीर -.. जल, पानी\r\nगलत - mixed पाठ\r\n"
+            "गगन — आकाश\r\nअभ्यास\r\nमन - चित्त")
+    rows = generate_questions([make_page(text, "hin")])
+    assert {r["answer"] for r in rows} == {"जल, पानी", "आकाश"}
+    assert all(text[r["answer_start"]:r["answer_end"]] == r["answer"] for r in rows)
+    assert all(r["question_type"] == "glossary" for r in rows)
+
+
+def test_hindi_continuation_keeps_physical_page_and_order_independence():
+    first = make_page("शबन्द-संपदा\nनीर - पानी\nगगन - आकाश\nReprint 2026-27", "hin")
+    second = make_page("पाठ\nधरती - भूमि\nवन - जंगल", "hin", 2)
+    rows = generate_questions(iter([second, first]))
+    assert rows == generate_questions([first, second])
+    assert {r["answer"] for r in rows if r["page"] == 2} == {"भूमि", "जंगल"}
+
+
+@pytest.mark.parametrize("change", [{"sha256": "other"}, {"source_filename": "other.pdf"},
+                                    {"page": 3}, {"source_path": "other/test.pdf"}])
+def test_hindi_no_cross_document_or_page_gap(change):
+    first = make_page("शब्दार्थ\nनीर - पानी\nगगन - आकाश", "hin")
+    second = make_page("धरती - भूमि\nवन - जंगल", "hin", 2) | change
+    assert len(generate_questions([first, second])) == 2
+
+
+@pytest.mark.parametrize("text", ["शब्दार्थ\nनीर - पानी", "नीर - पानी\nगगन - आकाश",
+                                  "शब्दार्थ\nनीर\nगगन\nपानी\nआकाश"])
+def test_hindi_ambiguous_glossary_layout(text):
+    assert generate_questions([make_page(text, "hin")]) == []
+
+
+def column_page():
+    page = make_page("नीर\nगगन\nधरती\nशब्द-संपदा\nजल\nआकाश\nभूमि", "hin")
+    page["ocr_lines"] = [[10, y, 10, 90] for y in (30, 50, 70)] + [
+        [60, 10, 10, 91], [80, 32, 10, 92], [80, 50, 10, 93], [80, 70, 10, 94]]
+    return page
+
+
+def test_hindi_column_offsets_and_alignment():
+    page = column_page()
+    rows = generate_questions([page])
+    assert {r["question"]: r["answer"] for r in rows} == {
+        f"‘{t}’ का अर्थ क्या है?": a for t, a in
+        [("नीर", "जल"), ("गगन", "आकाश"), ("धरती", "भूमि")]}
+    assert all(page["text"][r["answer_start"]:r["answer_end"]] == r["answer"] for r in rows)
+
+
+@pytest.mark.parametrize("field,value", [(1, 57), (3, 30)])
+def test_column_uncertain_row_does_not_shift_pairs(field, value):
+    page = column_page()
+    page["ocr_lines"][5][field] = value
+    assert {r["answer"] for r in generate_questions([page])} == {"जल", "भूमि"}
+
+
+def test_column_wrapping_and_absent_geometry():
+    page = column_page()
+    page["text"] += "\nअंबर"
+    assert not generate_questions([page])
+    page["ocr_lines"].append([80, 60, 10, 95])
+    assert {r["answer"] for r in generate_questions([page])} == {"जल", "भूमि"}
+    del page["ocr_lines"]
+    assert not generate_questions([page])
+
+
+def test_ocr_line_alignment_rejects_different_words():
+    from src.ocr import _capture_lines
+    row = dict(level="5", page_num="1", block_num="1", par_num="1", line_num="1",
+               left="10", top="12", height="10", conf="95.3", text="धरती")
+    lines = []
+    _capture_lines("जल", [row], lines)
+    assert not lines
+    _capture_lines("धरती", [row], lines)
+    assert lines == [[10, 17, 10, 95]]

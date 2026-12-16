@@ -9,7 +9,7 @@ from src.question_generator import generate_questions, detect_question_issues
 
 GENERATED = {"MISSING_EXPLICIT_ANSWER", "AMBIGUOUS_EXPLICIT_ANSWER", "DIAGRAM_REQUIRED",
              "WORKED_EXPLANATION_REQUIRED", "DIAGRAM_REVIEW_REQUIRED", "WORKED_EXPLANATION_REVIEW",
-             "OCR_SOURCE_REVIEW"}
+             "OCR_SOURCE_REVIEW", "QUESTION_CONTEXT_REVIEW"}
 
 
 def main(output_dir="output"):

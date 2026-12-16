@@ -1,6 +1,6 @@
 # EduOS multilingual OCR and question generation
 
-EduOS reads educational PDFs and scanned images and produces **review drafts** from definitions and explicitly paired questions and answers. English, Hindi and Gujarati are supported. The intended scope is Standards 9–12. The supplied corpus does not validate every grade, board or subject.
+EduOS reads educational PDFs and scanned images and produces **review drafts** from definitions, explicitly paired questions and answers, factual fill-in-the-blank prompts, and labelled Gujarati glossaries. English, Hindi and Gujarati are supported. The intended scope is Standards 9–12. The supplied corpus does not validate every grade, board or subject.
 
 ## Run locally on Python 3.12
 
@@ -65,6 +65,10 @@ Offsets are Python Unicode code-point indices into the saved page string. The st
 Draft IDs are derived from relative path, file digest, physical page, question and answer. NFC and whitespace normalization apply only to ID comparison. Letter case is significant. Moving a source or changing its contents intentionally changes identity. The audit changed the ID format. Retain historical worksheets with their original run.
 
 Question patterns are deliberately narrow. The parser accepts labelled Q&A and question-like numbered prompts with an explicit answer, including qualifying single-character/numeric answers. It flags missing or ambiguous answers, possible option lists, worked explanations and diagram prompts. It does not reconstruct answers from multiple pages or infer answer keys. The first answer paragraph is the supported unit. Separate paragraphs, columns, numbered answer lists, punctuation-rich definitions and mixed-language pages still need review.
+
+Factual drafts use the `factual_cloze` question type. The generator blanks a short value from a complete source sentence, such as a duration, birthplace, or work title. The exact missing text remains in the answer column and points to the original page and character span. Numeric disagreement flags suppress factual prompts containing digits. Keep drafts pending until a reviewer checks the printed text and the question’s context.
+
+Gujarati glossary drafts have question type `glossary`. Labelled sections must contain multiple separate term–meaning rows. The parser skips rows with ambiguous separators or visible OCR damage, and answers retain the exact source offsets.
 
 The machine CSV preserves source text. When importing it into spreadsheet software, select **text** columns. The worksheet prefixes formula-like display values with an apostrophe. Use the machine CSV and page offsets for literal comparisons. Reviewer decisions are stored separately from extracted content.
 

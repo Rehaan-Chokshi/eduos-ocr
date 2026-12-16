@@ -206,3 +206,34 @@ def test_unreadable_page():
     page["issues"] = ["UNREADABLE_PAGE"]
 
     assert generate_questions([page]) == []
+
+
+def test_hindi_glossary_offsets_and_section_end():
+    text = ("शब्द-संपदा\r\nनीर -.. जल, पानी\r\nगलत - mixed पाठ\r\n"
+            "गगन — आकाश\r\nअभ्यास\r\nमन - चित्त")
+    rows = generate_questions([make_page(text, "hin")])
+    assert {r["answer"] for r in rows} == {"जल, पानी", "आकाश"}
+    assert all(text[r["answer_start"]:r["answer_end"]] == r["answer"] for r in rows)
+    assert all(r["question_type"] == "glossary" for r in rows)
+
+
+def test_hindi_continuation_keeps_physical_page_and_order_independence():
+    first = make_page("शबन्द-संपदा\nनीर - पानी\nगगन - आकाश\nReprint 2026-27", "hin")
+    second = make_page("पाठ\nधरती - भूमि\nवन - जंगल", "hin", 2)
+    rows = generate_questions(iter([second, first]))
+    assert rows == generate_questions([first, second])
+    assert {r["answer"] for r in rows if r["page"] == 2} == {"भूमि", "जंगल"}
+
+
+@pytest.mark.parametrize("change", [{"sha256": "other"}, {"source_filename": "other.pdf"},
+                                    {"page": 3}, {"source_path": "other/test.pdf"}])
+def test_hindi_no_cross_document_or_page_gap(change):
+    first = make_page("शब्दार्थ\nनीर - पानी\nगगन - आकाश", "hin")
+    second = make_page("धरती - भूमि\nवन - जंगल", "hin", 2) | change
+    assert len(generate_questions([first, second])) == 2
+
+
+@pytest.mark.parametrize("text", ["शब्दार्थ\nनीर - पानी", "नीर - पानी\nगगन - आकाश",
+                                  "शब्दार्थ\nनीर\nगगन\nपानी\nआकाश"])
+def test_hindi_ambiguous_glossary_layout(text):
+    assert generate_questions([make_page(text, "hin")]) == []

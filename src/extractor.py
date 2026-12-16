@@ -176,6 +176,7 @@ def extract_pdf(file_path):
             elif expected in {"hin", "guj"} and detected == "eng" and not credible_english(text):
                 issues.append("TEXT_LAYER_LANGUAGE_MISMATCH")
 
+            layout = []
             method, confidence = "pypdf", None
             if issues:
                 hint = ("hin" if "LEGACY_HINDI_FONT" in issues else
@@ -184,7 +185,7 @@ def extract_pdf(file_path):
                     if document is None:
                         document = stack.enter_context(pdfium.PdfDocument(str(path)))
                     layer_numbers = numeric_tokens(text)
-                    text, confidence = recognize_pdf_page(document, number, hint)
+                    text, confidence = recognize_pdf_page(document, number, hint, layout)
                     if layer_numbers - numeric_tokens(text):
                         issues.append("OCR_NUMERIC_DISAGREEMENT")
                     method = OCR_METHOD
@@ -192,6 +193,8 @@ def extract_pdf(file_path):
                     method, text = "failed", ""
                     issues.append(f"OCR_FAILED: {error}")
             records.append(page_record(path, digest, number, expected, text, method, confidence, issues))
+            if layout and method == OCR_METHOD:
+                records[-1]["ocr_lines"] = layout
     return records
 
 

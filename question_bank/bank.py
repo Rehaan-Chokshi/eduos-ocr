@@ -1,5 +1,6 @@
 import argparse, collections, hashlib, json, os, re, time, unicodedata
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 TYPES='mcq blank true_false short long numerical application'.split()
@@ -76,10 +77,23 @@ def prepare(pages,selection):
 def ask(model,prompt,payload):
     data=dict(model=model,temperature=0,response_format={'type':'json_object'},
               messages=[dict(role='system',content=prompt),dict(role='user',content=json.dumps(payload,ensure_ascii=False))])
-    headers={'Content-Type':'application/json'}
+    headers={'Content-Type':'application/json','Accept':'application/json','User-Agent':'EduOS-QuestionBank/1.1'}
     if os.getenv('LLM_KEY'): headers['Authorization']='Bearer '+os.environ['LLM_KEY']
     req=Request(os.environ['LLM_URL'],json.dumps(data).encode(),headers)
-    with urlopen(req,timeout=180) as response: raw=json.load(response)
+    try:
+        with urlopen(req,timeout=180) as response: raw=json.load(response)
+    except HTTPError as exc:
+        body=exc.read(4096).decode('utf8','replace')
+        try:
+            detail=str(json.loads(body)['error']['message'])
+        except (ValueError,KeyError,TypeError):
+            detail='Non-JSON response'
+            if re.fullmatch(r'error code: [0-9]+',body.strip()):
+                detail=body.strip()
+        key=os.getenv('LLM_KEY')
+        if key: detail=detail.replace(key,'[redacted]')
+        detail=re.sub(r'gsk_[A-Za-z0-9_-]+','[redacted]',detail)
+        raise RuntimeError(f'HTTP {exc.code}: {detail[:300]}') from exc
     return json.loads(raw['choices'][0]['message']['content']),raw.get('usage',{})
 
 def validate(x,c):

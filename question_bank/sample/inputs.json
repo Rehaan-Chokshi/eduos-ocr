@@ -1,0 +1,1953 @@
+[
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 1,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 2,
+    "language": "eng",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 80,
+    "issues": [
+      "BLANK_TEXT"
+    ],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 3,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 4,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 5,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 6,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 7,
+    "language": "unknown",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 0,
+    "issues": [
+      "BLANK_TEXT",
+      "LOW_OCR_CONFIDENCE",
+      "UNREADABLE_PAGE",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 8,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 9,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 10,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 11,
+    "language": "eng",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 94,
+    "issues": [
+      "BLANK_TEXT"
+    ],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 12,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 13,
+    "language": "unknown",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 95,
+    "issues": [
+      "BLANK_TEXT",
+      "UNREADABLE_PAGE",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 14,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 15,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 16,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 17,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 18,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 19,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 20,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 21,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 22,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 23,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 24,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 25,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 26,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 27,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 28,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 29,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 30,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 31,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 32,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 33,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 34,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 35,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 36,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 37,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 38,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 39,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 40,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 41,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 42,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 43,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 44,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 45,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 46,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 47,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 48,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 49,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 50,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 51,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 52,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 53,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 54,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 55,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 56,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 57,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 58,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 59,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 60,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 61,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 62,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 63,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 64,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 65,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 66,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 67,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 68,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 69,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 70,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 71,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 72,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 73,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 74,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 75,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 76,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 77,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 78,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 79,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 80,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 81,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 82,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 83,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 84,
+    "language": "unknown",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 0,
+    "issues": [
+      "BLANK_TEXT",
+      "LOW_OCR_CONFIDENCE",
+      "UNREADABLE_PAGE",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 85,
+    "language": "unknown",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 0,
+    "issues": [
+      "BLANK_TEXT",
+      "LOW_OCR_CONFIDENCE",
+      "UNREADABLE_PAGE",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "Std-10_Footprints Without Feet_EM.pdf",
+    "sha256": "b1828aa1f370f141314249bbdad12159dcce0c563b84fac5b1b7065d9e27bb98",
+    "page": 86,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/Std-10_Footprints Without Feet_EM.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 1,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 2,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 3,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 4,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 5,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 6,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 7,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 8,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 9,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 10,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 11,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 12,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 13,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 14,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 15,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 16,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 17,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 18,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 19,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 20,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 21,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 22,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 23,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 24,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 25,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 26,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 27,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 28,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 29,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 30,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 31,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 32,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 1,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "GARBLED_TEXT"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 2,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "GARBLED_TEXT"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 3,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 91,
+    "issues": [
+      "GARBLED_TEXT",
+      "UNREADABLE_PAGE"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 4,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 92,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 5,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 90,
+    "issues": [
+      "GARBLED_TEXT"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 6,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "GARBLED_TEXT"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 7,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 88,
+    "issues": [
+      "GARBLED_TEXT"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 8,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 88,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 9,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 80,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 10,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 85,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 11,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 87,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 12,
+    "language": "eng",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 83,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 13,
+    "language": "eng",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 73,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 14,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 15,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 79,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 16,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 86,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 17,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 81,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 18,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "GARBLED_TEXT",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 19,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 20,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 21,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 22,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 23,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 24,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 25,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "ocr_confidence": null,
+    "issues": [
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf",
+    "sha256": "b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc",
+    "page": 26,
+    "language": "eng",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 85,
+    "issues": [
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "LANGUAGE_MISMATCH"
+    ],
+    "source_path": "gujarati/Std9_GSEB_SocialScience_QuestionBank_2025-26.pdf"
+  },
+  {
+    "source_filename": "ગુજરાતી 2022.pdf",
+    "sha256": "6c2e6ce6f1e093d32a48112533f1980ddf4ad3b372356441bd6e93081136f3ff",
+    "page": 1,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 90,
+    "issues": [
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "gujarati/ગુજરાતી 2022.pdf"
+  },
+  {
+    "source_filename": "ગુજરાતી 2022.pdf",
+    "sha256": "6c2e6ce6f1e093d32a48112533f1980ddf4ad3b372356441bd6e93081136f3ff",
+    "page": 2,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 88,
+    "issues": [
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "gujarati/ગુજરાતી 2022.pdf"
+  },
+  {
+    "source_filename": "ગુજરાતી 2022.pdf",
+    "sha256": "6c2e6ce6f1e093d32a48112533f1980ddf4ad3b372356441bd6e93081136f3ff",
+    "page": 3,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 90,
+    "issues": [
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "gujarati/ગુજરાતી 2022.pdf"
+  },
+  {
+    "source_filename": "ગુજરાતી 2022.pdf",
+    "sha256": "6c2e6ce6f1e093d32a48112533f1980ddf4ad3b372356441bd6e93081136f3ff",
+    "page": 4,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "gujarati/ગુજરાતી 2022.pdf"
+  },
+  {
+    "source_filename": "ગુજરાતી 2022.pdf",
+    "sha256": "6c2e6ce6f1e093d32a48112533f1980ddf4ad3b372356441bd6e93081136f3ff",
+    "page": 5,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 88,
+    "issues": [
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "gujarati/ગુજરાતી 2022.pdf"
+  },
+  {
+    "source_filename": "ગુજરાતી 2022.pdf",
+    "sha256": "6c2e6ce6f1e093d32a48112533f1980ddf4ad3b372356441bd6e93081136f3ff",
+    "page": 6,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "gujarati/ગુજરાતી 2022.pdf"
+  },
+  {
+    "source_filename": "ગુજરાતી 2022.pdf",
+    "sha256": "6c2e6ce6f1e093d32a48112533f1980ddf4ad3b372356441bd6e93081136f3ff",
+    "page": 7,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "UNREADABLE_PAGE"
+    ],
+    "source_path": "gujarati/ગુજરાતી 2022.pdf"
+  },
+  {
+    "source_filename": "ગુજરાતી 2022.pdf",
+    "sha256": "6c2e6ce6f1e093d32a48112533f1980ddf4ad3b372356441bd6e93081136f3ff",
+    "page": 8,
+    "language": "guj",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 88,
+    "issues": [
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "gujarati/ગુજરાતી 2022.pdf"
+  },
+  {
+    "source_filename": "hindi.pdf",
+    "sha256": "7047967fc2cb24a6f860000224cc94e20adadfc9632d59c64e3daa594b352d65",
+    "page": 1,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 90,
+    "issues": [
+      "LEGACY_HINDI_FONT",
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindi.pdf"
+  },
+  {
+    "source_filename": "hindi.pdf",
+    "sha256": "7047967fc2cb24a6f860000224cc94e20adadfc9632d59c64e3daa594b352d65",
+    "page": 2,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "LEGACY_HINDI_FONT",
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindi.pdf"
+  },
+  {
+    "source_filename": "hindi.pdf",
+    "sha256": "7047967fc2cb24a6f860000224cc94e20adadfc9632d59c64e3daa594b352d65",
+    "page": 3,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 79,
+    "issues": [
+      "LEGACY_HINDI_FONT",
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindi.pdf"
+  },
+  {
+    "source_filename": "hindi.pdf",
+    "sha256": "7047967fc2cb24a6f860000224cc94e20adadfc9632d59c64e3daa594b352d65",
+    "page": 4,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 75,
+    "issues": [
+      "LEGACY_HINDI_FONT",
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindi.pdf"
+  },
+  {
+    "source_filename": "hindi.pdf",
+    "sha256": "7047967fc2cb24a6f860000224cc94e20adadfc9632d59c64e3daa594b352d65",
+    "page": 5,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 86,
+    "issues": [
+      "LEGACY_HINDI_FONT",
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindi.pdf"
+  },
+  {
+    "source_filename": "hindi.pdf",
+    "sha256": "7047967fc2cb24a6f860000224cc94e20adadfc9632d59c64e3daa594b352d65",
+    "page": 6,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "LEGACY_HINDI_FONT",
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindi.pdf"
+  },
+  {
+    "source_filename": "hindi.pdf",
+    "sha256": "7047967fc2cb24a6f860000224cc94e20adadfc9632d59c64e3daa594b352d65",
+    "page": 7,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 90,
+    "issues": [
+      "LEGACY_HINDI_FONT",
+      "TEXT_LAYER_LANGUAGE_MISMATCH",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindi.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 1,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 90,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 2,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 92,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 3,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 93,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 4,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 93,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 5,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 92,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 6,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 7,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 88,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 8,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 88,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 9,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 86,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 10,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 90,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 11,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 91,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 12,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 87,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT",
+      "UNREADABLE_PAGE"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 13,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 14,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 89,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 15,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 91,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  },
+  {
+    "source_filename": "hindistd9.pdf",
+    "sha256": "a90d0ed42ff2c08e34fdaad344bce089045e4aabeed9c499cde2a6dbea568f9f",
+    "page": 16,
+    "language": "hin",
+    "extraction_method": "tesseract-cli",
+    "ocr_confidence": 91,
+    "issues": [
+      "GARBLED_TEXT",
+      "OCR_NUMERIC_DISAGREEMENT"
+    ],
+    "source_path": "hindi/hindistd9.pdf"
+  }
+]

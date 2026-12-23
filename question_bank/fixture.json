@@ -1,0 +1,13 @@
+[
+  {
+    "source_filename": "engstd9.pdf",
+    "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+    "page": 21,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "text": "Financial literacy refers to the ability to \nunderstand and effectively apply various financial \nskills, including personal financial management, \nbudgeting, and investing. \n   The National Centre for Financial Education \n(NCFE), plays a pivotal role in implementing \nfinancial education programmes. The NCFE \nconducts surveys to assess financial awareness \nand collaborates with educational institutions \nto integrate financial management concepts into \nthe curricula. Additionally, it organises annual  \nfinancial literacy tests to gauge and improve the \nfinancial knowledge of individuals.",
+    "ocr_confidence": null,
+    "issues": [],
+    "source_path": "english/engstd9.pdf"
+  }
+]

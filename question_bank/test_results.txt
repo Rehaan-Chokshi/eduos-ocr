@@ -1,0 +1,18 @@
+test_damage (test_bank.Test.test_damage) ... ok
+test_evidence (test_bank.Test.test_evidence) ... ok
+test_metadata (test_bank.Test.test_metadata) ... ok
+test_multilingual (test_bank.Test.test_multilingual) ... ok
+test_options (test_bank.Test.test_options) ... ok
+test_resume (test_bank.Test.test_resume) ... ok
+test_sample (test_bank.Test.test_sample) ... ok
+test_semantic_duplicate (test_bank.Test.test_semantic_duplicate) ... ok
+test_sets (test_bank.Test.test_sets) ... ok
+test_unmapped (test_bank.Test.test_unmapped) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.012s
+
+OK
+{'generated': 2, 'approved': 0, 'pending': 1, 'rejected': 1, 'pages': {'eng': 1, 'hin': 0, 'guj': 0}, 'selected_chunks': 1, 'issue_records': 1}
+{'generated': 2, 'approved': 0, 'pending': 1, 'rejected': 1, 'pages': {'eng': 1, 'hin': 0, 'guj': 0}, 'selected_chunks': 1, 'issue_records': 1}
+{'generated': 1, 'approved': 0, 'pending': 0, 'rejected': 1, 'pages': {'eng': 1, 'hin': 0, 'guj': 0}, 'selected_chunks': 1, 'issue_records': 1}

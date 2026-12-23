@@ -1,0 +1,197 @@
+{
+  "generated": 6,
+  "approved": 0,
+  "pending": 6,
+  "rejected": 0,
+  "counts": {
+    "medium": {
+      "eng": 6
+    },
+    "subject": {
+      "English": 6
+    },
+    "question_type": {
+      "mcq": 1,
+      "blank": 1,
+      "true_false": 1,
+      "short": 1,
+      "application": 1,
+      "long": 1
+    },
+    "validation_status": {
+      "pending": 6
+    },
+    "chapter": {
+      "How I Taught My Grandmother to Read": 6
+    }
+  },
+  "pages": {
+    "eng": 124,
+    "hin": 32,
+    "guj": 15
+  },
+  "selected_chunks": 1,
+  "issue_records": 175,
+  "unmapped_pages": 174,
+  "duplicates": 0,
+  "possible_semantic_duplicates": 0,
+  "accuracy_checks": {
+    "correct": {
+      "unchecked": 6
+    },
+    "factual": {
+      "unchecked": 6
+    },
+    "language": {
+      "unchecked": 6
+    },
+    "syllabus": {
+      "unchecked": 6
+    }
+  },
+  "manual_examples": [
+    {
+      "question_type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "question": "Which activity does the NCFE use to assess financial awareness?",
+      "options": [
+        "Setting interest rates",
+        "Conducting surveys",
+        "Opening bank accounts",
+        "Issuing loans"
+      ],
+      "answer": "Conducting surveys",
+      "explanation": "The passage links surveys directly to assessing awareness.",
+      "solution": "",
+      "evidence": "The NCFE conducts surveys to assess financial awareness and collaborates with educational institutions to integrate financial management concepts into the curricula",
+      "diagram": false,
+      "board": "CBSE (provisional)",
+      "standard": 9,
+      "medium": "eng",
+      "subject": "English",
+      "chapter": "How I Taught My Grandmother to Read",
+      "topic": "Financial literacy",
+      "question_id": "31a9edb3ead792c46c88df55a68be388369c6e426188236ac62a32e811f05f65",
+      "model": "ChatGPT-session",
+      "prompt_version": "1.0",
+      "source_references": [
+        {
+          "source_filename": "engstd9.pdf",
+          "page": 21,
+          "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+          "source_path": "english/engstd9.pdf"
+        }
+      ],
+      "chunk_id": "e53000b0a2838432030f2722e1ac609167a93d15f9e33a9e030cd8a30229c163",
+      "generation_status": "replayed",
+      "validation_status": "pending",
+      "errors": [],
+      "review_flags": [
+        "metadata",
+        "factual",
+        "correct",
+        "syllabus",
+        "language",
+        "unique"
+      ],
+      "checks": {},
+      "review": {},
+      "duplicate_of": null
+    },
+    {
+      "question_type": "blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "question": "The National Centre for Financial Education is abbreviated as ___.",
+      "options": [],
+      "answer": "NCFE",
+      "explanation": "The initials appear in parentheses after the organisation’s name.",
+      "solution": "",
+      "evidence": "The National Centre for Financial Education (NCFE), plays a pivotal role in implementing financial education programmes",
+      "diagram": false,
+      "board": "CBSE (provisional)",
+      "standard": 9,
+      "medium": "eng",
+      "subject": "English",
+      "chapter": "How I Taught My Grandmother to Read",
+      "topic": "Financial literacy",
+      "question_id": "e797b1d2fff308dff7561bbf2d8dc2d5dd85c73e6abaedd242b23073760a3454",
+      "model": "ChatGPT-session",
+      "prompt_version": "1.0",
+      "source_references": [
+        {
+          "source_filename": "engstd9.pdf",
+          "page": 21,
+          "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+          "source_path": "english/engstd9.pdf"
+        }
+      ],
+      "chunk_id": "e53000b0a2838432030f2722e1ac609167a93d15f9e33a9e030cd8a30229c163",
+      "generation_status": "replayed",
+      "validation_status": "pending",
+      "errors": [],
+      "review_flags": [
+        "metadata",
+        "factual",
+        "correct",
+        "syllabus",
+        "language",
+        "unique"
+      ],
+      "checks": {},
+      "review": {},
+      "duplicate_of": null
+    },
+    {
+      "question_type": "true_false",
+      "difficulty": "easy",
+      "marks": 1,
+      "question": "The NCFE organises financial literacy tests every month.",
+      "options": [],
+      "answer": "false",
+      "explanation": "The passage describes these tests as annual.",
+      "solution": "",
+      "evidence": "Additionally, it organises annual financial literacy tests to gauge and improve the financial knowledge of individuals.",
+      "diagram": false,
+      "board": "CBSE (provisional)",
+      "standard": 9,
+      "medium": "eng",
+      "subject": "English",
+      "chapter": "How I Taught My Grandmother to Read",
+      "topic": "Financial literacy",
+      "question_id": "06b1dbc4e2910f75d662930f5eda834fbd7b825733381ca47b40be54ada3eb30",
+      "model": "ChatGPT-session",
+      "prompt_version": "1.0",
+      "source_references": [
+        {
+          "source_filename": "engstd9.pdf",
+          "page": 21,
+          "sha256": "49299c57ee26f26387083c15e14b0e0fecda0fbc91080a9ef2e7931263345f6b",
+          "source_path": "english/engstd9.pdf"
+        }
+      ],
+      "chunk_id": "e53000b0a2838432030f2722e1ac609167a93d15f9e33a9e030cd8a30229c163",
+      "generation_status": "replayed",
+      "validation_status": "pending",
+      "errors": [],
+      "review_flags": [
+        "metadata",
+        "factual",
+        "correct",
+        "syllabus",
+        "language",
+        "unique"
+      ],
+      "checks": {},
+      "review": {},
+      "duplicate_of": null
+    }
+  ],
+  "failures": [],
+  "seconds": 0.009495348999962516,
+  "usage_including_cache": [
+    {}
+  ],
+  "cost": null
+}

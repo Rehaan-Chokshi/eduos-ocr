@@ -1,0 +1,82 @@
+{
+  "chunk_id": "e53000b0a2838432030f2722e1ac609167a93d15f9e33a9e030cd8a30229c163",
+  "items": [
+    {
+      "question_type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "question": "Which activity does the NCFE use to assess financial awareness?",
+      "answer": "Conducting surveys",
+      "explanation": "The passage links surveys directly to assessing awareness.",
+      "evidence": "The NCFE conducts surveys to assess financial awareness and collaborates with educational institutions to integrate financial management concepts into the curricula",
+      "solution": "",
+      "options": [
+        "Setting interest rates",
+        "Conducting surveys",
+        "Opening bank accounts",
+        "Issuing loans"
+      ],
+      "diagram": false
+    },
+    {
+      "question_type": "blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "question": "The National Centre for Financial Education is abbreviated as ___.",
+      "answer": "NCFE",
+      "explanation": "The initials appear in parentheses after the organisation’s name.",
+      "evidence": "The National Centre for Financial Education (NCFE), plays a pivotal role in implementing financial education programmes",
+      "solution": "",
+      "options": [],
+      "diagram": false
+    },
+    {
+      "question_type": "true_false",
+      "difficulty": "easy",
+      "marks": 1,
+      "question": "The NCFE organises financial literacy tests every month.",
+      "answer": "false",
+      "explanation": "The passage describes these tests as annual.",
+      "evidence": "Additionally, it organises annual financial literacy tests to gauge and improve the financial knowledge of individuals.",
+      "solution": "",
+      "options": [],
+      "diagram": false
+    },
+    {
+      "question_type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "question": "Why is understanding financial skills alone insufficient for financial literacy?",
+      "answer": "A person must also be able to apply those skills effectively.",
+      "explanation": "The definition requires both understanding and application.",
+      "evidence": "Financial literacy refers to the ability to understand and effectively apply various financial skills, including personal financial management, budgeting, and investing",
+      "solution": "",
+      "options": [],
+      "diagram": false
+    },
+    {
+      "question_type": "application",
+      "difficulty": "medium",
+      "marks": 3,
+      "question": "A school wants to include financial management in its courses. How could it work with the NCFE?",
+      "answer": "Collaborate with the NCFE to integrate financial management concepts into the curriculum.",
+      "explanation": "The passage identifies educational institutions as NCFE partners.",
+      "evidence": "The NCFE conducts surveys to assess financial awareness and collaborates with educational institutions to integrate financial management concepts into the curricula",
+      "solution": "Identify the curriculum goal. Approach the NCFE as an educational partner. Incorporate the concepts into courses together.",
+      "options": [],
+      "diagram": false
+    },
+    {
+      "question_type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "question": "Explain how the NCFE assesses awareness, supports teaching and checks individual learning.",
+      "answer": "It conducts awareness surveys, works with institutions on curricula and runs annual tests to assess and improve knowledge.",
+      "explanation": "Each activity serves a distinct purpose in financial education.",
+      "evidence": "The NCFE conducts surveys to assess financial awareness and collaborates with educational institutions to integrate financial management concepts into the curricula. Additionally, it organises annual financial literacy tests to gauge and improve the financial knowledge of individuals.",
+      "solution": "First identify awareness through surveys. Then explain curriculum integration with institutions. Finally describe how yearly tests gauge and improve knowledge.",
+      "options": [],
+      "diagram": false
+    }
+  ]
+}

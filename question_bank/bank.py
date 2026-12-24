@@ -279,6 +279,12 @@ def repair_format(x,c):
             if pos>=0:
                 x['evidence']=source[pos:pos+len(quote)]
                 changes.append('source typography')
+            elif quote[0]+quote[-1] in ('""','“”',"''",'‘’','«»'):
+                inner=quote[1:-1].strip()
+                pos=source.translate(table).find(inner.translate(table))
+                if len(inner)>=10 and pos>=0:
+                    x['evidence']=source[pos:pos+len(inner)]
+                    changes.append('outer quotation marks')
     return changes
 
 def audit(folder):

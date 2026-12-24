@@ -5,7 +5,7 @@ Python 3.12.16, standard library only. No pip packages. Run from the repository 
 python3 -m unittest -v
 python3 bank.py --pages fixture.json --replay replay.json
 ```
-The six ChatGPT-authored examples are a fixed replay, with no endpoint call or independent accuracy score. The fixture uses physical page 21. The bundled sample/ reports were produced with the larger EduOS_OCR_Audited.zip → eduos-ocr-rehaan/audit/runs/one/pages.json. Its language tags are unverified. 174 pages outside the selection are counted separately. The provisional board requires confirmation. An empty approved bank is intentional.
+The six authored examples are a fixed replay, with no endpoint call or independent accuracy score. The fixture uses physical page 21. The bundled sample/ reports were produced with the larger EduOS_OCR_Audited.zip → eduos-ocr-rehaan/audit/runs/one/pages.json. Its language tags are unverified. 174 pages outside the selection are counted separately. The provisional board requires confirmation. An empty approved bank is intentional.
 
 ## Pilot
 Copy selection.json to pilot.json. Confirm the board from source records. Add one mapping per topic or excerpt. first and last are inclusive physical page numbers. Optional start and end are literal inclusive anchors on each selected page. Use separate entries for different boundaries. medium is eng, hin or guj. Set confirmed to true only after verifying source, topic and syllabus. This changes IDs. Use unique filenames. Check issues.json and chunks.json before model use. To prepare without a model use --rounds 0 and a separate output folder. Check upstream issue logs for additional flags absent from pages.json.

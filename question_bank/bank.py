@@ -336,7 +336,8 @@ def indic_review(a):
     lookup={}
     for p in pages:
         lang=p.get('language','unknown')
-        if lang=='eng': continue
+        hindi_section=(p.get('sha256')=='b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc' and 8<=p['page']<=18)
+        if lang=='eng' and not hindi_section: continue
         text=p.get('text') or ''
         flags=p.get('issues') or []
         name=p['source_filename']
@@ -351,6 +352,8 @@ def indic_review(a):
             route='check names and numbers'
         else:
             route='inspect passage'
+        if hindi_section:
+            route='Hindi section: rerun Hindi OCR before use'
         rows.append(dict(record=key,file=name,page=p['page'],language=lang,route=route,
             confidence=p.get('ocr_confidence'),issues=' | '.join(flags),
             original='OCR: '+text,verified_passage='',board='',standard='',subject='',chapter='',topic='',
@@ -371,6 +374,8 @@ def indic_review(a):
         for r in csv.DictReader(f):
             if r['pdf_checked'].strip().upper()!='YES': continue
             p=lookup[r['record']]
+            if p.get('sha256')=='b0f5551d77fee424f695ad25c7e8d1ffada9ea3feae59fcfd1f2ece8a9b91ecc' and 8<=p['page']<=18 and p['language']!='hin':
+                raise ValueError('Rerun Hindi OCR and verify language before import')
             lang=p['language']
             identity=(p['source_filename'],p['page'])
             if identity in seen or identity!=(r['file'],int(r['page'])) or lang!=r['language']:

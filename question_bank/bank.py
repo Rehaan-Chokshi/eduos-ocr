@@ -148,7 +148,7 @@ def ask(model,prompt,payload,attempt=0):
     return json.loads(raw['choices'][0]['message']['content']),raw.get('usage',{})
 
 DIRECTIVES={
- 'guj': 'ફક્ત ગુજરાતી લિપિમાં લખો. પ્રશ્ન, દરેક વિકલ્પ, જવાબ, સમજૂતી અને ઉકેલ ગુજરાતીમાં જ હોવા જોઈએ. અંગ્રેજીમાં પ્રશ્ન ન લખો. પ્રશ્ન પોતે સ્પષ્ટ હોવો જોઈએ. એકથી વધુ સાચા વિકલ્પો હોય તો બહુવિકલ્પી પ્રશ્ન ન બનાવો.',
+ 'guj': 'ફક્ત ગુજરાતી લિપિમાં લખો. સંદર્ભ માટે “આ ગદ્યખંડ મુજબ” અથવા “આ ગદ્યખંડમાં” લખો. પ્રશ્ન, દરેક વિકલ્પ, જવાબ, સમજૂતી અને ઉકેલ ગુજરાતીમાં જ હોવા જોઈએ. અંગ્રેજીમાં પ્રશ્ન ન લખો. પ્રશ્ન પોતે સ્પષ્ટ હોવો જોઈએ. એકથી વધુ સાચા વિકલ્પો હોય તો બહુવિકલ્પી પ્રશ્ન ન બનાવો.',
  'hin': 'प्रश्न, सभी विकल्प, उत्तर, व्याख्या और समाधान केवल देवनागरी में लिखें। प्रश्न में प्रसंग स्पष्ट करें। अंग्रेज़ी में प्रश्न न लिखें।'
 }
 
@@ -298,6 +298,11 @@ def run(a):
 def repair_format(x,c):
     # Only recover a literal span after one-to-one typographic substitutions.
     changes=[]
+    if c.get('medium')=='guj' and isinstance(x.get('question'),str):
+        fixed=re.sub(r'^આ\s+passage\s*(માં|મુજબ)(?=[,\s])',lambda m: 'આ ગદ્યખંડમાં' if m[1]=='માં' else 'આ ગદ્યખંડ મુજબ',x['question'],flags=re.I)
+        if fixed!=x['question']:
+            x['question']=fixed
+            changes.append('Gujarati passage wording')
     if x.get('question_type') in ('mcq','blank','short','true_false') and x.get('solution') is None:
         x['solution']=''
         changes.append('optional solution')
@@ -345,7 +350,7 @@ def audit(folder):
             x['format_changes']=repair_format(x,c)
             if x['format_changes']:
                 before=x['errors']
-                x['errors']=list(dict.fromkeys(validate(x,c)+[e for e in before if e not in ('evidence','unexpected options','solution')]))
+                x['errors']=list(dict.fromkeys(validate(x,c)+[e for e in before if e not in ('evidence','unexpected options','solution','language:question')]))
                 if not x['errors']:
                     x['validation_status']='pending'
                     x['review_flags'].append('verify repaired draft and uniqueness')

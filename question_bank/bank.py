@@ -327,6 +327,74 @@ def audit(folder):
     print('Remaining errors:',dict(collections.Counter(e for x in rows for e in x['errors'])))
     print('Review flags:',dict(collections.Counter(f for x in rows for f in x['review_flags'])))
 
+def indic_review(a):
+    import csv
+    root=Path(a.out)
+    root.mkdir(parents=True,exist_ok=True)
+    pages=read(a.pages)
+    rows=[]
+    lookup={}
+    for p in pages:
+        lang=p.get('language','unknown')
+        if lang=='eng': continue
+        text=p.get('text') or ''
+        flags=p.get('issues') or []
+        name=p['source_filename']
+        key=uid(p)
+        if key in lookup: raise ValueError('Repeated page record')
+        lookup[key]=p
+        if not text.strip() or 'UNREADABLE_PAGE' in flags or lang not in ('hin','guj'):
+            route='rescan or identify'
+        elif 'questionbank' in name.lower() or re.search(r'જોડકા|વિકલ્પ|પ્રશ્ન|प्रश्न|\?',text):
+            route='exercise or instructions'
+        elif re.search(r'[a-zA-Z]{3,}|\d{3,}|[૦-૯०-९]{3,}',text):
+            route='check names and numbers'
+        else:
+            route='inspect passage'
+        rows.append(dict(record=key,file=name,page=p['page'],language=lang,route=route,
+            confidence=p.get('ocr_confidence'),issues=' | '.join(flags),
+            original='OCR: '+text,verified_passage='',board='',standard='',subject='',chapter='',topic='',
+            reviewer='',pdf_checked=''))
+    if not a.import_verified:
+        if not rows: raise SystemExit('No non-English records')
+        path=root/'review.csv'
+        if path.exists(): raise SystemExit('Review exists. Choose a fresh --out to avoid overwriting edits.')
+        with path.open('x',encoding='utf-8-sig',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+        print('Review file:',path)
+        print(collections.Counter((r['language'],r['route']) for r in rows))
+        return
+    approved=[]; mappings=[]; seen=set()
+    with open(a.import_verified,encoding='utf-8-sig',newline='') as f:
+        for r in csv.DictReader(f):
+            if r['pdf_checked'].strip().upper()!='YES': continue
+            p=lookup[r['record']]
+            lang=p['language']
+            identity=(p['source_filename'],p['page'])
+            if identity in seen or identity!=(r['file'],int(r['page'])) or lang!=r['language']:
+                raise ValueError('Repeated or changed source reference')
+            seen.add(identity)
+            if lang not in ('hin','guj') or not r['reviewer'].strip() or not p.get('sha256'):
+                raise ValueError('Require known language, source hash and reviewer')
+            passage=r['verified_passage'].strip()
+            if len(re.findall('['+LANG[lang]+']',passage))<40 or re.search(r'[?？]|જોડકા જોડો|યોગ્ય વિકલ્પ|सही विकल्प',passage):
+                raise ValueError('Use a complete verified passage, not an unanswered exercise')
+            m=dict(source_filename=identity[0],first=identity[1],last=identity[1],medium=lang,
+                   standard=int(r['standard']),confirmed=True,
+                   **{k:r[k].strip() for k in ['board','subject','chapter','topic']})
+            new=dict(p,text=passage,issues=[],ocr_confidence=None,extraction_method='pdf_verified_excerpt',
+                     original_issues=p.get('issues'),original_confidence=p.get('ocr_confidence'),
+                     original_record=r['record'],verified_by=r['reviewer'].strip())
+            chunks,issues,_=prepare([new],[m])
+            if not chunks or issues: raise ValueError(f'Check passage and metadata for {identity}: {issues}')
+            approved.append(new); mappings.append(m)
+    if not approved: raise SystemExit('No PDF-checked excerpts. No export made.')
+    save(root/'verified_pages.json',approved)
+    save(root/'verified_selection.json',mappings)
+    print('Verified passages:',len(approved))
+
 if __name__=='__main__':
     import sys
     if len(sys.argv)==3 and sys.argv[1]=='--audit':
@@ -339,7 +407,12 @@ if __name__=='__main__':
     p.add_argument('--judge',default=os.getenv('JUDGE_MODEL',os.getenv('LLM_MODEL','local')))
     p.add_argument('--rounds',type=int,default=1); p.add_argument('--target',type=int,default=750)
     p.add_argument('--find',nargs='*')
+    p.add_argument('--indic-review',action='store_true')
+    p.add_argument('--import-verified')
     a=p.parse_args()
+    if a.indic_review or a.import_verified:
+        indic_review(a)
+        sys.exit(0)
     if a.find is not None:
         print(json.dumps(retrieve(read(Path(a.out)/'validated_question_bank.json'),dict(s.split('=',1) for s in a.find)),ensure_ascii=False,indent=2))
     else: run(a)
